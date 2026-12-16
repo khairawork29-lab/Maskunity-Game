@@ -1,0 +1,3994 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MASK UNITY: Jom Cipta Topeng Haiwan!</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (Kartun/Tajuk) & Nunito (Teks Mesra Pelajar) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-meadow: #b9e778;
+      --bg-mint: #ccf8ee;
+      --card-cream: #fffdf7;
+      --ink-brown: #4a3525;
+      --ink-teal: #1d4e4e;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--ink-brown);
+      background: linear-gradient(180deg, #d7f7c8 0%, #b4e675 55%, #9bd65b 100%);
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    h1, h2, h3, .font-game {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Latar Belakang Taman Alam Semula Jadi (Tablet & Desktop) */
+    .garden-scene {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes swayGentle {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      70% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(420px) rotate(360deg); opacity: 0; }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    .animate-sway {
+      transform-origin: bottom center;
+      animation: swayGentle 4s ease-in-out infinite;
+    }
+
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Bingkai Aplikasi Permainan Responsif Penuh Skrin */
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #e8fcf7 0%, #fffdf6 42%, #f4fce8 100%);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(45, 78, 30, 0.28);
+    }
+
+    @media (min-width: 640px) {
+      .app-shell {
+        height: calc(100dvh - 36px);
+        min-height: 640px;
+        max-height: 880px;
+        margin: 18px auto;
+        border-radius: 36px;
+        border: 6px solid #fff9e6;
+        overflow: hidden;
+      }
+    }
+
+    /* Butang 3D Kartun Lembut */
+    .btn-game {
+      font-family: 'Fredoka', sans-serif;
+      border-radius: 9999px;
+      transition: transform 0.12s ease, filter 0.12s ease, box-shadow 0.12s ease;
+      cursor: pointer;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-game:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    .btn-game:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-yellow {
+      background: linear-gradient(180deg, #ffe566 0%, #ffbe2e 100%);
+      color: #5c3409;
+      border: 3px solid #fff6cc;
+      box-shadow: 0 5px 0 #d48806, 0 8px 16px rgba(212, 136, 6, 0.28);
+    }
+
+    .btn-purple {
+      background: linear-gradient(180deg, #d896ff 0%, #a855f7 100%);
+      color: #ffffff;
+      border: 3px solid #f3e8ff;
+      box-shadow: 0 5px 0 #7e22ce, 0 8px 16px rgba(126, 34, 206, 0.25);
+      text-shadow: 0 1px 2px rgba(76, 29, 149, 0.45);
+    }
+
+    .btn-pink {
+      background: linear-gradient(180deg, #ff9ec7 0%, #f43f8e 100%);
+      color: #ffffff;
+      border: 3px solid #ffe4f0;
+      box-shadow: 0 5px 0 #be185d, 0 8px 16px rgba(190, 24, 93, 0.25);
+      text-shadow: 0 1px 2px rgba(131, 24, 67, 0.45);
+    }
+
+    .btn-turquoise {
+      background: linear-gradient(180deg, #67e8f9 0%, #06b6d4 100%);
+      color: #083344;
+      border: 3px solid #cffafe;
+      box-shadow: 0 5px 0 #0e7490, 0 8px 16px rgba(14, 116, 144, 0.25);
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #9be848 0%, #65b81c 100%);
+      color: #ffffff;
+      border: 3px solid #ecfccb;
+      box-shadow: 0 5px 0 #3f7d0c, 0 8px 16px rgba(63, 125, 12, 0.28);
+      text-shadow: 0 1px 2px rgba(38, 78, 6, 0.5);
+    }
+
+    .btn-cream {
+      background: linear-gradient(180deg, #ffffff 0%, #f5efe0 100%);
+      color: #5c432c;
+      border: 2px solid #e6dac3;
+      box-shadow: 0 4px 0 #d5c5a7;
+    }
+
+    /* Zon Butang Interaktif Halimunan di atas Gambar Muka Depan Sebenar */
+    .cover-hotspot {
+      position: absolute;
+      z-index: 20;
+      pointer-events: auto;
+      touch-action: manipulation;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .cover-hotspot:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.65);
+    }
+
+    .cover-hotspot:active {
+      transform: scale(0.95);
+      background-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 0 0 4px rgba(255, 243, 161, 0.85);
+    }
+
+    /* Kad Permainan Bulat */
+    .game-card {
+      background: #fffdf7;
+      border-radius: 24px;
+      border: 3px solid #efe6d2;
+      box-shadow: 0 6px 16px rgba(92, 67, 44, 0.08);
+    }
+
+    /* Scrollbar Kemas */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(132, 169, 108, 0.45);
+      border-radius: 999px;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      animation: confettiFall 2.6s ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Latar Belakang Taman Semula Jadi (Untuk Paparan Tablet & Desktop) -->
+  <div class="garden-scene" aria-hidden="true">
+    <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#dff8d4" />
+          <stop offset="60%" stop-color="#bce982" />
+          <stop offset="100%" stop-color="#9ad65c" />
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#skyGrad)" />
+      <ellipse cx="220" cy="860" rx="460" ry="200" fill="#a6dc66" />
+      <ellipse cx="1220" cy="850" rx="500" ry="220" fill="#9fd65e" />
+      <ellipse cx="720" cy="910" rx="640" ry="180" fill="#8ec94d" />
+      <g class="animate-sway" transform="translate(110, 480)">
+        <rect x="42" y="130" width="22" height="90" rx="10" fill="#9c663b" />
+        <circle cx="53" cy="105" r="55" fill="#68b849" />
+        <circle cx="28" cy="120" r="40" fill="#7bc956" />
+        <circle cx="80" cy="120" r="38" fill="#5aa83d" />
+      </g>
+      <g class="animate-sway" transform="translate(1230, 460)">
+        <rect x="45" y="135" width="24" height="95" rx="10" fill="#9c663b" />
+        <circle cx="57" cy="105" r="60" fill="#68b849" />
+        <circle cx="30" cy="122" r="42" fill="#7bc956" />
+        <circle cx="84" cy="122" r="40" fill="#5aa83d" />
+      </g>
+      <g transform="translate(55, 80)">
+        <rect x="28" y="0" width="8" height="65" fill="#8c5830" />
+        <rect x="175" y="0" width="8" height="65" fill="#8c5830" />
+        <rect x="10" y="55" width="190" height="72" rx="16" fill="#b97a45" stroke="#7a4822" stroke-width="4" />
+        <text x="105" y="88" text-anchor="middle" fill="#fff8e6" font-family="Fredoka, sans-serif" font-weight="700" font-size="18">PSV TINGKATAN 1</text>
+        <text x="105" y="110" text-anchor="middle" fill="#ffe680" font-family="Nunito, sans-serif" font-weight="800" font-size="13">Prinsip Kesatuan</text>
+      </g>
+      <circle cx="260" cy="740" r="6" fill="#fff59d" />
+      <circle cx="272" cy="745" r="5" fill="#ff9ec7" />
+      <circle cx="1170" cy="720" r="6" fill="#fff59d" />
+      <circle cx="1184" cy="726" r="5" fill="#7dd3fc" />
+    </svg>
+  </div>
+
+  <!-- Pemain Audio Global Tunggal -->
+  <audio id="globalBgmPlayer" loop preload="auto" playsinline></audio>
+
+  <!-- Input Fail Tersembunyi untuk Memilih Gambar Muka Depan Sebenar -->
+  <input id="coverFilePicker" type="file" accept="image/*" class="hidden" onchange="handleCoverFilePicked(event)" />
+
+  <!-- Bekas Utama Aplikasi Permainan -->
+  <div id="app" class="app-shell">
+    <!-- Bar Status Atas -->
+    <header id="topBar" class="hidden px-4 pt-3 pb-2 bg-white/80 backdrop-blur-md border-b-2 border-emerald-100 flex items-center justify-between gap-2 z-20 shrink-0">
+      <div class="flex items-center gap-2">
+        <button onclick="navigateBack()" title="Kembali" class="btn-game btn-cream w-10 h-10 text-lg font-bold">
+          ⬅️
+        </button>
+        <button onclick="navigateTo('home')" title="Halaman Utama" class="btn-game btn-cream w-10 h-10 text-lg font-bold">
+          🏠
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center gap-1 bg-amber-100 border-2 border-amber-300 px-2.5 py-1 rounded-full shadow-sm">
+          <span class="text-base">🪙</span>
+          <span id="statCoins" class="font-game font-bold text-amber-800 text-sm">150</span>
+        </div>
+        <div class="flex items-center gap-1 bg-yellow-100 border-2 border-yellow-300 px-2.5 py-1 rounded-full shadow-sm">
+          <span class="text-base">⭐</span>
+          <span id="statStars" class="font-game font-bold text-yellow-800 text-sm">3</span>
+        </div>
+        <div class="hidden xs:flex items-center gap-1 bg-pink-100 border-2 border-pink-300 px-2.5 py-1 rounded-full shadow-sm">
+          <span class="text-sm">🎨</span>
+          <span id="statLevel" class="font-game font-bold text-pink-800 text-xs">Thp 1</span>
+        </div>
+        <button id="bgmToggleBtn" onclick="toggleBGM()" title="Muzik Latar ON/OFF" class="btn-game btn-cream px-2.5 h-9 text-xs font-extrabold">
+          🔇 OFF
+        </button>
+        <button onclick="openSettingsModal()" title="Tetapan & Kelantangan" class="btn-game btn-cream w-9 h-9 text-base">
+          ⚙️
+        </button>
+      </div>
+    </header>
+
+    <!-- Kawasan Kandungan Utama (Skrin Permainan) -->
+    <main id="screenContainer" class="flex-1 overflow-y-auto custom-scroll relative flex flex-col">
+      <!-- Kandungan skrin akan dijana oleh JavaScript -->
+    </main>
+
+    <!-- Navigasi Bawah -->
+    <nav id="bottomNav" class="hidden bg-white/95 backdrop-blur-md border-t-2 border-emerald-100 px-2 py-1.5 grid grid-cols-5 gap-1 z-20 shrink-0">
+      <button onclick="navigateTo('map')" data-nav="map" class="nav-tab flex flex-col items-center justify-center py-1 rounded-2xl transition">
+        <span class="text-xl leading-none">🗺️</span>
+        <span class="text-[11px] font-extrabold mt-0.5">Peta</span>
+      </button>
+      <button onclick="navigateTo('select')" data-nav="studio" class="nav-tab flex flex-col items-center justify-center py-1 rounded-2xl transition">
+        <span class="text-xl leading-none">🎨</span>
+        <span class="text-[11px] font-extrabold mt-0.5">Studio</span>
+      </button>
+      <button onclick="navigateTo('gallery')" data-nav="gallery" class="nav-tab flex flex-col items-center justify-center py-1 rounded-2xl transition">
+        <span class="text-xl leading-none">🖼️</span>
+        <span class="text-[11px] font-extrabold mt-0.5">Galeri</span>
+      </button>
+      <button onclick="navigateTo('shop')" data-nav="shop" class="nav-tab flex flex-col items-center justify-center py-1 rounded-2xl transition">
+        <span class="text-xl leading-none">🏪</span>
+        <span class="text-[11px] font-extrabold mt-0.5">Kedai</span>
+      </button>
+      <button onclick="navigateTo('profile')" data-nav="profile" class="nav-tab flex flex-col items-center justify-center py-1 rounded-2xl transition">
+        <span class="text-xl leading-none">👤</span>
+        <span class="text-[11px] font-extrabold mt-0.5">Profil</span>
+      </button>
+    </nav>
+
+    <!-- Modal Custom -->
+    <div id="customModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="game-card w-full max-w-sm p-5 text-center animate-pop bg-[#fffdf7]">
+        <div id="modalIcon" class="text-4xl mb-2">✨</div>
+        <h3 id="modalTitle" class="font-game text-xl font-bold text-amber-900 mb-1">Tajuk</h3>
+        <p id="modalBody" class="text-sm text-stone-700 font-semibold leading-relaxed mb-4">Kandungan</p>
+        <div id="modalActions" class="flex items-center justify-center gap-2"></div>
+      </div>
+    </div>
+
+    <!-- Notifikasi Toast Ringkas -->
+    <div id="toastBox" class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 opacity-0 -translate-y-3">
+      <div id="toastContent" class="bg-emerald-700 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow-lg border-2 border-emerald-300 flex items-center gap-2">
+        <span>✨</span>
+        <span id="toastText">Mesej</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. GAMBAR MUKA DEPAN TERTANAM (TAMPAL KOD BASE64 ANDA DI SINI)
+     *************************************************************************/
+    const EMBEDDED_COVER_DATA_URL = "";
+
+    /*************************************************************************
+     * 2. PENGURUS AUDIO SINTESIS & MUZIK LATAR TAMAN FANTASI
+     *************************************************************************/
+    const SoundFX = {
+      enabled: true,
+      ctx: null,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+      },
+      playTone(freq, type = 'sine', duration = 0.14, volume = 0.12, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+          gain.gain.setValueAtTime(volume, this.ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(this.ctx.currentTime + delay);
+          osc.stop(this.ctx.currentTime + delay + duration);
+        } catch (e) {}
+      },
+      click() { this.playTone(520, 'triangle', 0.08, 0.1); },
+      pop() {
+        this.playTone(640, 'sine', 0.1, 0.12);
+        this.playTone(860, 'sine', 0.1, 0.09, 0.05);
+      },
+      correct() {
+        this.playTone(523.25, 'triangle', 0.14, 0.13, 0);
+        this.playTone(659.25, 'triangle', 0.14, 0.13, 0.09);
+        this.playTone(783.99, 'triangle', 0.22, 0.14, 0.18);
+      },
+      wrong() {
+        this.playTone(300, 'sawtooth', 0.16, 0.08, 0);
+        this.playTone(240, 'sawtooth', 0.22, 0.08, 0.12);
+      },
+      win() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+          this.playTone(f, 'triangle', 0.25, 0.14, idx * 0.1);
+        });
+      }
+    };
+
+    const BGM = {
+      audio: null,
+      blobUrl: null,
+      isPlaying: false,
+      userMuted: false,
+      volume: 0.45,
+
+      buildFantasyWavBlob() {
+        const sampleRate = 22050;
+        const bpm = 116;
+        const eighthSec = (60 / bpm) / 2;
+        const totalEighths = 128;
+        const totalSamples = Math.floor(totalEighths * eighthSec * sampleRate);
+        const samples = new Float32Array(totalSamples);
+
+        const N = {
+          G2: 98.00, A2: 110.00, B2: 123.47,
+          C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, B3: 246.94,
+          C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+          C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00
+        };
+
+        const leadPattern = [
+          [N.E5, 2], [N.G5, 1], [N.E5, 1], [N.D5, 2], [N.C5, 2],
+          [N.D5, 2], [N.E5, 1], [N.G5, 1], [N.D5, 3], [0, 1],
+          [N.C5, 2], [N.E5, 1], [N.A5, 1], [N.G5, 2], [N.E5, 2],
+          [N.F5, 2], [N.E5, 1], [N.D5, 1], [N.C5, 3], [0, 1],
+
+          [N.G4, 1], [N.C5, 1], [N.E5, 2], [N.G5, 2], [N.E5, 2],
+          [N.B4, 1], [N.D5, 1], [N.G5, 2], [N.E5, 2], [N.D5, 2],
+          [N.A4, 1], [N.C5, 1], [N.F5, 2], [N.E5, 1], [N.D5, 1], [N.C5, 2],
+          [N.D5, 2], [N.E5, 2], [N.D5, 3], [0, 1],
+
+          [N.A5, 2], [N.G5, 1], [N.F5, 1], [N.E5, 2], [N.F5, 2],
+          [N.G5, 2], [N.F5, 1], [N.E5, 1], [N.D5, 3], [0, 1],
+          [N.G5, 2], [N.E5, 1], [N.C5, 1], [N.D5, 2], [N.E5, 2],
+          [N.C5, 2], [N.B4, 1], [N.A4, 1], [N.C5, 3], [0, 1],
+
+          [N.F5, 2], [N.A5, 2], [N.G5, 2], [N.E5, 2],
+          [N.D5, 2], [N.F5, 2], [N.E5, 2], [N.D5, 2],
+          [N.C5, 2], [N.E5, 1], [N.G5, 1], [N.C5, 3], [0, 1],
+          [N.D5, 2], [N.E5, 2], [N.G5, 2], [N.D5, 2]
+        ];
+
+        const barChords = [
+          [N.C4, N.E4, N.G4, N.E4], [N.G3, N.B3, N.D4, N.B3], [N.A3, N.C4, N.E4, N.C4], [N.F3, N.A3, N.C4, N.A3],
+          [N.C4, N.E4, N.G4, N.E4], [N.E3, N.G3, N.B3, N.G3], [N.F3, N.A3, N.C4, N.A3], [N.G3, N.B3, N.D4, N.B3],
+          [N.F3, N.A3, N.C4, N.A3], [N.G3, N.B3, N.D4, N.B3], [N.E3, N.G3, N.B3, N.G3], [N.A3, N.C4, N.E4, N.C4],
+          [N.F3, N.A3, N.C4, N.A3], [N.G3, N.B3, N.D4, N.B3], [N.C4, N.E4, N.G4, N.E4], [N.G3, N.B3, N.D4, N.B3]
+        ];
+
+        const barBass = [
+          N.C3, N.G2, N.A2, N.F2,
+          N.C3, 82.41, N.F2, N.G2,
+          N.F2, N.G2, 82.41, N.A2,
+          N.F2, N.G2, N.C3, N.G2
+        ];
+
+        const addTone = (startSec, durSec, freq, amp, mode) => {
+          if (!freq || freq <= 0) return;
+          const startIdx = Math.floor(startSec * sampleRate);
+          const endIdx = Math.min(totalSamples, Math.floor((startSec + durSec) * sampleRate));
+          const len = endIdx - startIdx;
+          if (len <= 0) return;
+
+          for (let i = 0; i < len; i++) {
+            const t = i / sampleRate;
+            const norm = i / len;
+            let env = 1;
+            let wave = 0;
+
+            if (mode === 'lead') {
+              const attack = Math.min(1, t / 0.025);
+              const release = Math.pow(1 - norm, 1.35);
+              env = attack * release;
+              wave = Math.sin(2 * Math.PI * freq * t)
+                   + 0.22 * Math.sin(2 * Math.PI * freq * 2 * t)
+                   + 0.06 * Math.sin(2 * Math.PI * freq * 3 * t);
+            } else if (mode === 'harp') {
+              const attack = Math.min(1, t / 0.01);
+              const decay = Math.exp(-t * 5.2);
+              env = attack * decay;
+              wave = Math.sin(2 * Math.PI * freq * t)
+                   + 0.18 * Math.sin(2 * Math.PI * freq * 2 * t);
+            } else if (mode === 'bass') {
+              const attack = Math.min(1, t / 0.03);
+              const decay = Math.exp(-t * 2.6);
+              env = attack * decay;
+              wave = Math.sin(2 * Math.PI * freq * t)
+                   + 0.15 * Math.sin(2 * Math.PI * freq * 2 * t);
+            }
+            samples[startIdx + i] += amp * env * wave;
+          }
+        };
+
+        let cursorStep = 0;
+        for (const [freq, steps] of leadPattern) {
+          if (freq > 0) {
+            addTone(cursorStep * eighthSec, steps * eighthSec * 0.94, freq, 0.22, 'lead');
+          }
+          cursorStep += steps;
+        }
+
+        for (let bar = 0; bar < 16; bar++) {
+          const chord = barChords[bar];
+          const bassFreq = barBass[bar];
+          const barStartSec = bar * 8 * eighthSec;
+
+          for (let step = 0; step < 8; step++) {
+            const noteFreq = chord[step % 4];
+            addTone(barStartSec + step * eighthSec, eighthSec * 1.4, noteFreq, 0.11, 'harp');
+          }
+
+          addTone(barStartSec, eighthSec * 3.2, bassFreq, 0.24, 'bass');
+          addTone(barStartSec + 4 * eighthSec, eighthSec * 3.2, bassFreq * 1.5, 0.17, 'bass');
+        }
+
+        const fadeSamples = Math.floor(0.005 * sampleRate);
+        for (let i = 0; i < fadeSamples; i++) {
+          const g = i / fadeSamples;
+          samples[i] *= g;
+          samples[totalSamples - 1 - i] *= g;
+        }
+
+        const dataBytes = totalSamples * 2;
+        const buffer = new ArrayBuffer(44 + dataBytes);
+        const view = new DataView(buffer);
+
+        const writeStr = (offset, str) => {
+          for (let i = 0; i < str.length; i++) {
+            view.setUint8(offset + i, str.charCodeAt(i));
+          }
+        };
+
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + dataBytes, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        view.setUint32(40, dataBytes, true);
+
+        let offset = 44;
+        for (let i = 0; i < totalSamples; i++) {
+          const clamped = Math.max(-0.92, Math.min(0.92, samples[i]));
+          view.setInt16(offset, clamped < 0 ? clamped * 0x8000 : clamped * 0x7FFF, true);
+          offset += 2;
+        }
+
+        return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
+      },
+
+      init() {
+        if (!this.audio) {
+          this.audio = document.getElementById('globalBgmPlayer');
+        }
+        if (this.audio && !this.blobUrl) {
+          this.blobUrl = this.buildFantasyWavBlob();
+          this.audio.src = this.blobUrl;
+          this.audio.loop = true;
+          this.audio.volume = this.volume;
+          this.audio.addEventListener('play', () => {
+            this.isPlaying = true;
+            this.updateUI();
+          });
+          this.audio.addEventListener('pause', () => {
+            this.isPlaying = false;
+            this.updateUI();
+          });
+        }
+      },
+
+      start(forceUnmute = false) {
+        if (forceUnmute) this.userMuted = false;
+        if (this.userMuted) return;
+        this.init();
+        if (!this.audio) return;
+
+        this.audio.volume = this.volume;
+        if (!this.audio.paused) {
+          this.isPlaying = true;
+          this.updateUI();
+          return;
+        }
+
+        const playPromise = this.audio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise
+            .then(() => {
+              this.isPlaying = true;
+              this.updateUI();
+            })
+            .catch(() => {
+              this.isPlaying = false;
+              this.updateUI();
+            });
+        }
+      },
+
+      stop() {
+        if (this.audio && !this.audio.paused) {
+          this.audio.pause();
+        }
+        this.isPlaying = false;
+        this.updateUI();
+      },
+
+      toggle() {
+        this.init();
+        const currentlyPlaying = this.audio && !this.audio.paused && !this.userMuted;
+        if (currentlyPlaying) {
+          this.userMuted = true;
+          this.stop();
+          saveAudioPrefs();
+          showToast('Muzik Latar Dimatikan (OFF)', '🔇');
+        } else {
+          this.userMuted = false;
+          if (this.volume === 0) this.volume = 0.45;
+          this.start(true);
+          saveAudioPrefs();
+          showToast('Muzik Latar Dimainkan (ON)', '🎵');
+        }
+      },
+
+      setVolume(val) {
+        this.init();
+        this.volume = Math.max(0, Math.min(1, parseFloat(val)));
+        if (this.audio) {
+          this.audio.volume = this.volume;
+        }
+        if (this.volume > 0 && !this.userMuted && this.audio && this.audio.paused) {
+          this.start();
+        }
+        saveAudioPrefs();
+        this.updateUI();
+      },
+
+      updateUI() {
+        const active = !this.userMuted && this.volume > 0 && (this.isPlaying || (this.audio && !this.audio.paused));
+        const label = active ? '🎵 ON' : '🔇 OFF';
+
+        ['bgmToggleBtn', 'celebBgmBtn', 'resultBgmBtn'].forEach(btnId => {
+          const btn = document.getElementById(btnId);
+          if (btn) {
+            btn.textContent = label;
+            btn.classList.toggle('btn-green', active);
+            btn.classList.toggle('btn-cream', !active);
+          }
+        });
+
+        ['homeBgmMutedSlash', 'coverImgBgmSlash'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle('hidden', active);
+        });
+
+        const modalStatus = document.getElementById('modalBgmStatus');
+        const volLabel = document.getElementById('modalVolPercent');
+        if (modalStatus) {
+          modalStatus.textContent = active ? 'ON 🎵' : 'OFF 🔇';
+          modalStatus.className = `btn-game ${active ? 'btn-green' : 'btn-cream'} px-4 py-1.5 text-xs font-extrabold`;
+        }
+        if (volLabel) {
+          volLabel.textContent = `${Math.round(this.volume * 100)}%`;
+        }
+      }
+    };
+
+    function toggleBGM() {
+      BGM.toggle();
+    }
+
+    function toggleSound() {
+      SoundFX.enabled = !SoundFX.enabled;
+      if (SoundFX.enabled) SoundFX.pop();
+      saveAudioPrefs();
+      const sfxBtn = document.getElementById('modalSfxStatus');
+      if (sfxBtn) {
+        sfxBtn.textContent = SoundFX.enabled ? 'ON 🔊' : 'OFF 🔈';
+        sfxBtn.className = `btn-game ${SoundFX.enabled ? 'btn-turquoise' : 'btn-cream'} px-4 py-1.5 text-xs font-extrabold`;
+      }
+      showToast(SoundFX.enabled ? 'Kesan Bunyi Diaktifkan' : 'Kesan Bunyi Dimatikan', SoundFX.enabled ? '🔊' : '🔈');
+    }
+
+    function saveAudioPrefs() {
+      if (!state) return;
+      state.audio = {
+        userMuted: BGM.userMuted,
+        volume: BGM.volume,
+        sfxEnabled: SoundFX.enabled
+      };
+      saveState();
+    }
+
+    /*************************************************************************
+     * 3. PENGURUS GAMBAR MUKA DEPAN SEBENAR (1000446819.jpg / Base64 / Galeri)
+     *************************************************************************/
+    const COVER_CANDIDATES = ['1000446819.jpg', 'cover.jpg', 'cover.png', 'cover.jpeg', '1000446578.png', '1000446578_2.png'];
+
+    function getSavedCoverDataUrl() {
+      if (EMBEDDED_COVER_DATA_URL && EMBEDDED_COVER_DATA_URL.trim().startsWith('data:image')) {
+        return EMBEDDED_COVER_DATA_URL.trim();
+      }
+      try {
+        return localStorage.getItem('mask_unity_cover_img_v1') || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function handleCoverImgFallback(imgEl) {
+      const idx = parseInt(imgEl.getAttribute('data-try-idx') || '0', 10) + 1;
+      if (idx < COVER_CANDIDATES.length) {
+        imgEl.setAttribute('data-try-idx', String(idx));
+        imgEl.src = COVER_CANDIDATES[idx];
+      } else {
+        const photoLayer = document.getElementById('photoCoverLayer');
+        const vectorLayer = document.getElementById('fallbackVectorCover');
+        if (photoLayer) photoLayer.classList.add('hidden');
+        if (vectorLayer) vectorLayer.classList.remove('hidden');
+      }
+    }
+
+    function syncCoverStageAspect() {
+      const stage = document.getElementById('coverAspectStage');
+      if (stage) {
+        stage.style.position = 'absolute';
+        stage.style.inset = '0';
+        stage.style.width = '100%';
+        stage.style.height = '100%';
+      }
+    }
+
+    function triggerPickCoverImage() {
+      const picker = document.getElementById('coverFilePicker');
+      if (picker) {
+        picker.value = '';
+        picker.click();
+      }
+    }
+
+    function handleCoverFilePicked(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target.result;
+        if (typeof dataUrl === 'string') {
+          try {
+            localStorage.setItem('mask_unity_cover_img_v1', dataUrl);
+          } catch (err) {}
+          SoundFX.win();
+          showToast('Gambar muka depan berjaya dipasang!', '🖼️');
+          renderApp();
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearSavedCoverImage() {
+      try {
+        localStorage.removeItem('mask_unity_cover_img_v1');
+      } catch (e) {}
+      SoundFX.click();
+      showToast('Gambar muka depan ditetapkan semula', '🔄');
+      renderApp();
+    }
+
+    /*************************************************************************
+     * 4. DATA PEDAGOGI PSV TINGKATAN 1 (HAIWAN, CORAK, HIASAN & 20 SOALAN KUIZ)
+     *************************************************************************/
+    const ANIMALS = [
+      {
+        id: 'singa',
+        name: 'Singa',
+        emoji: '🦁',
+        stageName: 'Taman Suria',
+        tagline: 'Raja Rimba Berani',
+        hint: 'Gabungkan surai emas dengan bunga raya atau mahkota untuk kesatuan diraja!',
+        defaultBase: '#FFD43B',
+        defaultAccent: '#FF922B',
+        defaultPattern: '#F76707'
+      },
+      {
+        id: 'panda',
+        name: 'Panda',
+        emoji: '🐼',
+        stageName: 'Taman Buluh',
+        tagline: 'Sahabat Rimba Comel',
+        hint: 'Gunakan daun pakis dan kelopak teratai untuk menyerlahkan tema alam semula jadi!',
+        defaultBase: '#FFFFFF',
+        defaultAccent: '#343A40',
+        defaultPattern: '#40C057'
+      },
+      {
+        id: 'arnab',
+        name: 'Arnab',
+        emoji: '🐰',
+        stageName: 'Taman Bunga',
+        tagline: 'Si Telinga Panjang Riang',
+        hint: 'Padankan rona merah jambu harmoni bersama bunga dan riben simetri!',
+        defaultBase: '#FFF0F6',
+        defaultAccent: '#FF85B3',
+        defaultPattern: '#F06595'
+      },
+      {
+        id: 'harimau',
+        name: 'Musang',
+        emoji: '🦊',
+        stageName: 'Rimba Emas',
+        tagline: 'Si Pintar Lincah',
+        hint: 'Susun hiasan daun dan bintang kraf secara seimbang di kiri dan kanan!',
+        defaultBase: '#FF922B',
+        defaultAccent: '#FFF4E6',
+        defaultPattern: '#D9480F'
+      },
+      {
+        id: 'gajah',
+        name: 'Gajah',
+        emoji: '🐘',
+        stageName: 'Lembah Sungai',
+        tagline: 'Gergasi Lembut Hati',
+        hint: 'Gunakan corak songket atau kipas tradisi sebagai objek buatan manusia!',
+        defaultBase: '#A5D8FF',
+        defaultAccent: '#4DABF7',
+        defaultPattern: '#1971C2'
+      },
+      {
+        id: 'burung',
+        name: 'Burung Hantu',
+        emoji: '🦉',
+        stageName: 'Bukit Pelangi',
+        tagline: 'Penjaga Malam Bijaksana',
+        hint: 'Gabungkan bulu pelepah dan permata berkilau untuk kesatuan penuh!',
+        defaultBase: '#E5DBFF',
+        defaultAccent: '#9775FA',
+        defaultPattern: '#6741D9'
+      }
+    ];
+
+    const COLOR_PALETTES = [
+      { name: 'Kuning Suria', hex: '#FFD43B' },
+      { name: 'Jingga Ceria', hex: '#FF922B' },
+      { name: 'Merah Jambu', hex: '#FF85B3' },
+      { name: 'Ungu Pastel', hex: '#B197FC' },
+      { name: 'Biru Langit', hex: '#4DABF7' },
+      { name: 'Hijau Daun', hex: '#51CF66' },
+      { name: 'Putih Krim', hex: '#FFF9DB' },
+      { name: 'Coklat Koko', hex: '#A66E38' }
+    ];
+
+    const PATTERNS = [
+      { id: 'none', name: 'Polos', desc: 'Tanpa corak', price: 0 },
+      { id: 'bintik', name: 'Bintik', desc: 'Pengulangan bulatan sekata', price: 0 },
+      { id: 'jalur', name: 'Jalur', desc: 'Garisan berirama harmoni', price: 0 },
+      { id: 'bunga', name: 'Flora', desc: 'Motif bunga berulang', price: 0 },
+      { id: 'songket', name: 'Songket', desc: 'Motif pucuk rebung tradisi', price: 80 },
+      { id: 'ombak', name: 'Ombak', desc: 'Garisan beralun lembut', price: 60 }
+    ];
+
+    const DECORATIONS = [
+      { id: 'bunga_raya', name: 'Bunga Raya', icon: '🌺', category: 'flora', subjectLabel: 'Subjek Flora', price: 0 },
+      { id: 'daun_pakis', name: 'Daun Pakis', icon: '🌿', category: 'flora', subjectLabel: 'Subjek Flora', price: 0 },
+      { id: 'kelopak_teratai', name: 'Teratai', icon: '🪷', category: 'flora', subjectLabel: 'Subjek Flora', price: 0 },
+      { id: 'bunga_matahari', name: 'Matahari', icon: '🌻', category: 'flora', subjectLabel: 'Subjek Flora', price: 50 },
+      { id: 'mahkota', name: 'Mahkota', icon: '👑', category: 'buatan', subjectLabel: 'Buatan Manusia', price: 0 },
+      { id: 'permata', name: 'Permata', icon: '💎', category: 'buatan', subjectLabel: 'Buatan Manusia', price: 0 },
+      { id: 'riben', name: 'Riben', icon: '🎀', category: 'buatan', subjectLabel: 'Buatan Manusia', price: 0 },
+      { id: 'kipas_tradisi', name: 'Kipas Kraf', icon: '🪭', category: 'buatan', subjectLabel: 'Buatan Manusia', price: 90 },
+      { id: 'bulu_pelepah', name: 'Bulu Hias', icon: '🪶', category: 'aksesori', subjectLabel: 'Unsur Fauna', price: 70 },
+      { id: 'misai', name: 'Misai Comel', icon: '🥸', category: 'aksesori', subjectLabel: 'Unsur Fauna', price: 0 },
+      { id: 'bintang_kraf', name: 'Bintang', icon: '⭐', category: 'buatan', subjectLabel: 'Buatan Manusia', price: 40 }
+    ];
+
+    const MASK_SHAPES = [
+      { id: 'asal', name: 'Asal', icon: '🎭' },
+      { id: 'bulat', name: 'Bulat', icon: '🟡' },
+      { id: 'bunga', name: 'Kelopak', icon: '🌸' },
+      { id: 'perisai', name: 'Perisai', icon: '🛡️' }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        topic: 'Definisi Kesatuan',
+        level: 'Aras Rendah',
+        question: 'Apakah maksud prinsip kesatuan dalam Pendidikan Seni Visual?',
+        visualType: 'unity_vs_chaos',
+        options: [
+          'Penggunaan satu warna sahaja dalam seluruh karya seni',
+          'Gabungan semua unsur seni secara harmoni untuk menghasilkan gubahan yang lengkap',
+          'Susunan objek yang berbeza saiz secara rawak dan berselerak',
+          'Pengulangan garisan tebal pada bahagian tepi kertas lukisan'
+        ],
+        answer: 1,
+        explanation: 'Kesatuan bermaksud penggabungan semua unsur seni (garisan, rupa, bentuk, warna, jalinan) secara harmoni dan saling melengkapi untuk mewujudkan satu tema yang menyeluruh.'
+      },
+      {
+        topic: 'Pengenalan Kesatuan',
+        level: 'Aras Rendah',
+        question: 'Mengapakah prinsip kesatuan sangat penting dalam penghasilan sesuatu karya seni?',
+        visualType: 'complete_mask',
+        options: [
+          'Supaya karya kelihatan lengkap, teratur dan selesa dipandang',
+          'Supaya karya mempunyai banyak ruang kosong tanpa hiasan',
+          'Supaya setiap bahagian karya kelihatan terpisah antara satu sama lain',
+          'Supaya proses mewarna dapat disiapkan dalam masa yang singkat'
+        ],
+        answer: 0,
+        explanation: 'Prinsip kesatuan menjadikan semua elemen dalam karya saling berhubung dan kelihatan lengkap, teratur serta harmoni.'
+      },
+      {
+        topic: 'Ciri-ciri Kesatuan',
+        level: 'Aras Rendah',
+        question: 'Manakah antara berikut menunjukkan ciri kesatuan dalam reka bentuk topeng haiwan?',
+        visualType: 'symmetrical_mask',
+        options: [
+          'Hiasan bunga dan daun disusun seimbang di kiri dan kanan topeng',
+          'Sebelah mata topeng berbentuk segi tiga dan sebelah lagi terlalu besar',
+          'Warna latar dan corak bercanggah sehingga bentuk haiwan tidak kelihatan',
+          'Hiasan ditampal bertindih-tindih di satu sudut sahaja'
+        ],
+        answer: 0,
+        explanation: 'Susunan hiasan yang seimbang dan sekata di kiri dan kanan topeng mengukuhkan hubungan antara bahagian dan melahirkan kesatuan.'
+      },
+      {
+        topic: 'Unsur Seni dalam Kesatuan',
+        level: 'Aras Rendah',
+        question: 'Bagaimanakah unsur warna membantu mewujudkan kesatuan pada topeng haiwan?',
+        visualType: 'harmony_colors',
+        options: [
+          'Menggunakan warna-warna harmoni atau warna sekeluarga yang saling menyokong',
+          'Menggunakan sepuluh warna berbeza secara rawak pada setiap bintik',
+          'Membiarkan keseluruhan topeng tanpa sebarang ton warna',
+          'Menggunakan warna hitam pekat untuk menutup semua corak hiasan'
+        ],
+        answer: 0,
+        explanation: 'Penggunaan warna harmoni (seperti kuning, jingga dan merah jambu lembut) menyatukan rupa haiwan dan motif flora dengan berkesan.'
+      },
+      {
+        topic: 'Gabungan Dua Subjek (DSKP)',
+        level: 'Aras Sederhana',
+        question: 'Dalam aktiviti mencipta topeng haiwan, bagaimanakah murid menggabungkan dua subjek untuk mencapai kesatuan?',
+        visualType: 'two_subjects',
+        options: [
+          'Menggabungkan muka haiwan (fauna) dengan motif bunga dan daun (flora)',
+          'Melukis dua jenis tulisan berbeza di bahagian belakang topeng',
+          'Menggunakan kertas lukisan yang dipotong kepada dua bahagian berasingan',
+          'Membuat dua topeng yang langsung tidak mempunyai persamaan tema'
+        ],
+        answer: 0,
+        explanation: 'Mengikut DSKP PSV Tingkatan 1, penghasilan topeng haiwan menggabungkan dua subjek seperti fauna (muka haiwan) dan flora (bunga/daun) atau objek buatan manusia secara harmoni.'
+      },
+      {
+        topic: 'Fungsi Kesatuan',
+        level: 'Aras Sederhana',
+        question: 'Apakah kesan visual apabila sesuatu karya seni TIDAK mempunyai prinsip kesatuan?',
+        visualType: 'unity_vs_chaos',
+        options: [
+          'Karya kelihatan bercelaru, terpisah dan mengelirukan pandangan',
+          'Karya kelihatan lebih tenang, kemas dan mempunyai fokus utama',
+          'Semua unsur seni kelihatan saling melengkapi dengan baik',
+          'Rupa subjek utama menjadi lebih jelas dan seimbang'
+        ],
+        answer: 0,
+        explanation: 'Tanpa kesatuan, elemen-elemen dalam karya kelihatan terasing, berselerak dan gagal menyampaikan satu idea yang padu.'
+      },
+      {
+        topic: 'Hubungan Unsur & Prinsip',
+        level: 'Aras Sederhana',
+        question: 'Bagaimanakah pengulangan motif corak pada topeng dapat menghasilkan kesatuan?',
+        visualType: 'pattern_repeat',
+        options: [
+          'Mewujudkan kesinambungan irama visual yang menghubungkan seluruh permukaan topeng',
+          'Menghilangkan bentuk asal telinga dan mata haiwan pada topeng',
+          'Menjadikan bahagian kiri topeng kelihatan kosong tanpa rupa',
+          'Memisahkan bahagian dahi dan pipi topeng secara kasar'
+        ],
+        answer: 0,
+        explanation: 'Pengulangan motif seperti bintik, jalur atau flora secara terancang mewujudkan pertalian visual yang menyatukan keseluruhan rekaan.'
+      },
+      {
+        topic: 'Kesatuan pada Alam Semula Jadi',
+        level: 'Aras Sederhana',
+        question: 'Contoh kesatuan pada alam semula jadi yang sering menjadi inspirasi rekaan topeng ialah...',
+        visualType: 'nature_unity',
+        options: [
+          'Susunan kelopak bunga raya yang sekata mengelilingi stigma di tengahnya',
+          'Batu-batu sungai yang bertaburan selepas banjir kilat',
+          'Ranting kayu kering yang patah dan berselerak di tanah',
+          'Awan mendung yang menutup seluruh cahaya matahari'
+        ],
+        answer: 0,
+        explanation: 'Bunga raya mempunyai susunan kelopak simetri dengan warna yang harmoni, menjadikannya contoh kesatuan semula jadi yang jelas.'
+      },
+      {
+        topic: 'Aplikasi Karya Topeng',
+        level: 'Aras Sederhana',
+        question: 'Seorang murid menghias topeng singa berwarna kuning keemasan dengan mahkota emas dan daun hijau. Mengapakah gubahan ini mencapai kesatuan?',
+        visualType: 'complete_mask',
+        options: [
+          'Subjek fauna, flora dan buatan manusia digabungkan dengan tema warna yang serasi',
+          'Hanya menggunakan garisan lurus tanpa sebarang rupa organik',
+          'Semua hiasan diletakkan di bahagian belakang tali topeng sahaja',
+          'Tiada sebarang perkaitan antara bentuk singa dan hiasan yang dipilih'
+        ],
+        answer: 0,
+        explanation: 'Gabungan tema diraja rimba (singa + mahkota + daun) menggunakan rona hangat yang serasi menjadikan keseluruhan topeng bersatu.'
+      },
+      {
+        topic: 'Kesatuan melalui Imbangan',
+        level: 'Aras Sederhana',
+        question: 'Bagaimanakah prinsip imbangan simetri membantu mengukuhkan prinsip kesatuan pada topeng?',
+        visualType: 'symmetrical_mask',
+        options: [
+          'Susunan unsur yang sama pada kedua-dua belah muka topeng memberi rasa stabil dan lengkap',
+          'Menjadikan sebelah kanan topeng jauh lebih berat daripada sebelah kiri',
+          'Menghapuskan semua ruang di sekeliling lubang mata topeng',
+          'Memaksa penggunaan warna kontra yang terlalu tajam di tengah hidung'
+        ],
+        answer: 0,
+        explanation: 'Imbangan simetri pada topeng wajah menyusun elemen secara sepadan di kiri dan kanan, sekali gus memperkukuh kesatuan visual.'
+      },
+      {
+        topic: 'Analisis Visual Karya',
+        level: 'Aras Sederhana',
+        question: 'Perhatikan rajah dua rekaan topeng di atas. Mengapakah Topeng A lebih menunjukkan prinsip kesatuan berbanding Topeng B?',
+        visualType: 'mask_a_vs_b',
+        options: [
+          'Topeng A menyusun motif bunga dan corak secara teratur mengikut bentuk wajah',
+          'Topeng A mempunyai lebih banyak ruang kosong yang tidak diwarnakan',
+          'Topeng B menggunakan satu jenis garisan putus-putus sahaja',
+          'Topeng B tidak mempunyai lubang mata seperti topeng haiwan'
+        ],
+        answer: 0,
+        explanation: 'Topeng A menggabungkan rupa haiwan dan motif flora secara teratur mengikut struktur wajah, berbanding Topeng B yang berselerak.'
+      },
+      {
+        topic: 'Kesatuan dalam Kraf Tradisional',
+        level: 'Aras Sederhana',
+        question: 'Dalam seni kraf tradisional seperti ukiran kayu atau songket, prinsip kesatuan terhasil melalui...',
+        visualType: 'pattern_repeat',
+        options: [
+          'Jalinan motif flora yang bersambung secara berterusan dan harmoni',
+          'Penggunaan bahan logam dan plastik secara rawak tanpa pola',
+          'Pemotongan motif utama kepada bahagian-bahagian yang terputus',
+          'Penggunaan warna neon yang tidak mempunyai kaitan dengan latar'
+        ],
+        answer: 0,
+        explanation: 'Kraf tradisional Melayu menekankan motif flora berangkai yang bersambung secara berterusan untuk melahirkan kesatuan dan keharmonian.'
+      },
+      {
+        topic: 'Kesatuan melalui Rupa & Bentuk',
+        level: 'Aras Sederhana',
+        question: 'Bagaimanakah kesatuan melalui rupa dapat diterapkan semasa mereka bentuk topeng arnab?',
+        visualType: 'symmetrical_mask',
+        options: [
+          'Menggunakan rupa organik melengkung pada telinga, pipi dan kelopak bunga hiasan',
+          'Menggabungkan segi empat tepat tajam dengan garisan zig-zag kasar secara rawak',
+          'Membuat bentuk telinga yang berbeza jauh daripada rupa kepala arnab',
+          'Menghilangkan semua rupa bulatan pada bahagian pipi dan hidung'
+        ],
+        answer: 0,
+        explanation: 'Pengulangan rupa organik yang lembut dan melengkung pada keseluruhan bahagian topeng mewujudkan kesatuan rupa yang konsisten.'
+      },
+      {
+        topic: 'Objek Buatan Manusia',
+        level: 'Aras Sederhana',
+        question: 'Antara hiasan berikut, manakah merupakan contoh subjek objek buatan manusia yang boleh digabungkan pada topeng haiwan?',
+        visualType: 'two_subjects',
+        options: [
+          'Mahkota, permata, riben dan kipas kraf tradisional',
+          'Kelopak bunga raya, daun pakis dan bunga teratai',
+          'Misai kucing, telinga arnab dan surai singa',
+          'Awan biru, ombak laut dan batu sungai'
+        ],
+        answer: 0,
+        explanation: 'Mahkota, permata, riben dan kipas kraf ialah objek buatan manusia yang boleh digabungkan secara harmoni dengan subjek fauna.'
+      },
+      {
+        topic: 'Pemilihan Teknik & Bahan',
+        level: 'Aras Tinggi (KBAT)',
+        question: 'Jika anda ingin menghasilkan topeng panda bertemakan alam rimba, gabungan elemen manakah paling menepati prinsip kesatuan?',
+        visualType: 'nature_unity',
+        options: [
+          'Topeng hitam putih panda dengan hiasan daun buluh hijau dan bunga teratai lembut',
+          'Topeng panda dengan hiasan lampu trafik, kereta lumba dan gear besi secara rawak',
+          'Topeng panda yang ditampal cebisan surat khabar tanpa sebarang susunan corak',
+          'Topeng panda berwarna merah menyala dengan corak petir tajam di seluruh muka'
+        ],
+        answer: 0,
+        explanation: 'Tema alam rimba panda sangat bersatu apabila digabungkan dengan motif daun buluh dan bunga teratai yang selari dengan habitat semula jadinya.'
+      },
+      {
+        topic: 'Penilaian Karya Seni (KBAT)',
+        level: 'Aras Tinggi (KBAT)',
+        question: 'Sebuah topeng burung hantu mempunyai corak yang terlalu padat sehingga bentuk mata dan paruhnya tenggelam. Apakah tindakan terbaik untuk memulihkan kesatuan karya tersebut?',
+        visualType: 'mask_a_vs_b',
+        options: [
+          'Mengurangkan corak berlebihan dan menggunakan warna kontras lembut pada bahagian mata serta paruh',
+          'Menambah lebih banyak pelekat bintang di seluruh permukaan topeng',
+          'Mewarnakan seluruh topeng dengan satu warna gelap tanpa sebarang garisan',
+          'Memotong bahagian telinga dan paruh supaya topeng menjadi bulat kosong'
+        ],
+        answer: 0,
+        explanation: 'Kesatuan memerlukan keseimbangan antara hiasan dan ciri utama subjek supaya rupa burung hantu kekal jelas dan harmoni.'
+      },
+      {
+        topic: 'Kesatuan & Penegasan (KBAT)',
+        level: 'Aras Tinggi (KBAT)',
+        question: 'Bagaimanakah prinsip penegasan (seperti permata di dahi topeng) boleh wujud tanpa merosakkan prinsip kesatuan?',
+        visualType: 'complete_mask',
+        options: [
+          'Meletakkan satu titik tumpuan di tengah dahi dengan warna yang masih serasi dengan tema keseluruhan',
+          'Meletakkan sepuluh objek besar yang berlainan warna di setiap penjuru topeng',
+          'Menjadikan saiz permata lebih besar daripada keseluruhan muka topeng',
+          'Menggunakan bentuk yang langsung tidak mempunyai kaitan dengan struktur topeng'
+        ],
+        answer: 0,
+        explanation: 'Penegasan yang terkawal di titik tumpuan (tengah dahi) dengan palet warna serasi melengkapkan gubahan tanpa memecahkan kesatuan.'
+      },
+      {
+        topic: 'Kesatuan dalam Komunikasi Visual',
+        level: 'Aras Tinggi (KBAT)',
+        question: 'Dalam pameran seni sekolah, bagaimanakah murid dapat mempamerkan kesatuan bagi koleksi enam topeng haiwan yang berbeza?',
+        visualType: 'harmony_colors',
+        options: [
+          'Menyusun topeng pada papan pameran berlatarbelakangkan tema taman alam semula jadi yang seragam',
+          'Meletakkan setiap topeng di bilik yang berasingan tanpa label tajuk',
+          'Menggantung topeng secara terbalik dengan tali yang berlainan panjang secara rawak',
+          'Menutup separuh daripada setiap topeng menggunakan kertas berwarna-warni'
+        ],
+        answer: 0,
+        explanation: 'Persembahan pameran yang menggunakan tema latar dan susunan teratur menyatukan kesemua karya menjadi satu pameran yang harmoni.'
+      },
+      {
+        topic: 'Sintesis Unsur Seni (KBAT)',
+        level: 'Aras Tinggi (KBAT)',
+        question: 'Mengapakah gabungan garisan melengkung, warna harmoni dan susunan simetri sering dipilih untuk menghasilkan topeng bertema perayaan ceria?',
+        visualType: 'symmetrical_mask',
+        options: [
+          'Ketiga-tiga elemen tersebut bekerjasama membentuk kesatuan yang memancarkan suasana riang dan mesra',
+          'Supaya topeng kelihatan menakutkan dan sukar dikenali oleh penonton',
+          'Kerana garisan lurus tidak boleh dilukis di atas kadbod atau kertas lukisan',
+          'Untuk mengelakkan penggunaan sebarang motif flora pada bahagian tepi topeng'
+        ],
+        answer: 0,
+        explanation: 'Garisan melengkung yang lembut, warna harmoni dan susunan simetri saling menyokong untuk melahirkan kesatuan visual yang ceria.'
+      },
+      {
+        topic: 'Rumusan Prinsip Kesatuan (KBAT)',
+        level: 'Aras Tinggi (KBAT)',
+        question: 'Apakah kesimpulan paling tepat tentang kejayaan aplikasi prinsip kesatuan dalam penghasilan topeng MASK UNITY?',
+        visualType: 'complete_mask',
+        options: [
+          'Semua unsur seni dan gabungan subjek haiwan serta hiasan kelihatan sepadu sebagai satu karya yang indah',
+          'Karya menggunakan bahan paling mahal walaupun reka bentuknya tidak seimbang',
+          'Setiap bahagian topeng mempunyai tema yang berbeza-beza tanpa sebarang kaitan',
+          'Topeng dihasilkan tanpa merancang susunan warna, corak dan bentuk terlebih dahulu'
+        ],
+        answer: 0,
+        explanation: 'Prinsip kesatuan tercapai sepenuhnya apabila semua unsur seni dan gabungan subjek bergabung secara harmoni menjadi satu karya yang lengkap dan bermakna.'
+      }
+    ];
+
+    /*************************************************************************
+     * 5. PENGURUS KEADAAN & SIMPANAN PERMAINAN (LOCALSTORAGE)
+     *************************************************************************/
+    const DEFAULT_STATE = {
+      screen: 'home',
+      history: [],
+      coins: 150,
+      stars: 3,
+      unlockedStage: 1,
+      completedStages: [],
+      unlockedItems: [
+        'none', 'bintik', 'jalur', 'bunga',
+        'bunga_raya', 'daun_pakis', 'kelopak_teratai',
+        'mahkota', 'permata', 'riben', 'misai'
+      ],
+      player: {
+        name: 'Murid PSV 1 Bestari',
+        className: '1 Bestari',
+        avatarAnimal: 'singa',
+        lastSaved: ''
+      },
+      audio: {
+        userMuted: false,
+        volume: 0.45,
+        sfxEnabled: true
+      },
+      studio: {
+        animalId: 'singa',
+        baseColor: '#FFD43B',
+        accentColor: '#FF922B',
+        patternId: 'bunga',
+        patternColor: '#F76707',
+        shapeId: 'asal',
+        decoScale: 1.0,
+        decorations: [
+          { uid: 'init_1', id: 'bunga_raya', x: 150, y: 94, scale: 0.95 },
+          { uid: 'init_2', id: 'daun_pakis', x: 82, y: 102, scale: 0.95 },
+          { uid: 'init_3', id: 'daun_pakis', x: 218, y: 102, scale: 0.95 }
+        ]
+      },
+      lastMaskResult: null,
+      gallery: [
+        {
+          id: 'sample-1',
+          title: 'Topeng Singa Flora',
+          animalId: 'singa',
+          baseColor: '#FFD43B',
+          accentColor: '#FF922B',
+          patternId: 'bunga',
+          patternColor: '#F76707',
+          shapeId: 'asal',
+          decoScale: 1.0,
+          decorations: [
+            { uid: 'gal_init_1', id: 'bunga_raya', x: 150, y: 94, scale: 0.95 },
+            { uid: 'gal_init_2', id: 'daun_pakis', x: 82, y: 102, scale: 0.95 },
+            { uid: 'gal_init_3', id: 'daun_pakis', x: 218, y: 102, scale: 0.95 },
+            { uid: 'gal_init_4', id: 'mahkota', x: 150, y: 66, scale: 0.9 }
+          ],
+          unityScore: 95,
+          subjects: 'Fauna + Flora & Buatan Manusia',
+          date: 'Contoh Karya PSV'
+        }
+      ],
+      quiz: {
+        currentIndex: 0,
+        score: 0,
+        selectedOption: null,
+        isAnswered: false,
+        stageContext: null
+      },
+      quizBestScore: 0,
+      quizCompletedCount: 0
+    };
+
+    function getDefaultDecoCoords(decoId) {
+      const defaults = {
+        bunga_raya: [{ x: 150, y: 94, scale: 0.95 }],
+        daun_pakis: [{ x: 82, y: 102, scale: 0.95 }, { x: 218, y: 102, scale: 0.95 }],
+        kelopak_teratai: [{ x: 86, y: 168, scale: 0.95 }, { x: 214, y: 168, scale: 0.95 }],
+        bunga_matahari: [{ x: 78, y: 112, scale: 0.9 }, { x: 222, y: 112, scale: 0.9 }],
+        mahkota: [{ x: 150, y: 66, scale: 0.95 }],
+        permata: [{ x: 150, y: 110, scale: 0.95 }],
+        riben: [{ x: 210, y: 88, scale: 0.95 }],
+        kipas_tradisi: [{ x: 150, y: 74, scale: 0.95 }],
+        bulu_pelepah: [{ x: 150, y: 62, scale: 0.95 }],
+        misai: [{ x: 150, y: 177, scale: 0.95 }],
+        bintang_kraf: [{ x: 84, y: 152, scale: 0.9 }, { x: 216, y: 152, scale: 0.9 }]
+      };
+      return defaults[decoId] || [{ x: 150, y: 105, scale: 0.95 }];
+    }
+
+    function normalizeDecorationList(list, fallbackScale = 1.0) {
+      if (!Array.isArray(list)) return [];
+      const result = [];
+      list.forEach((entry, idx) => {
+        if (entry && typeof entry === 'object' && entry.id) {
+          result.push({
+            uid: entry.uid || `deco_${idx}_${entry.id}`,
+            id: entry.id,
+            x: typeof entry.x === 'number' ? entry.x : 150,
+            y: typeof entry.y === 'number' ? entry.y : 105,
+            scale: typeof entry.scale === 'number' ? entry.scale : fallbackScale
+          });
+        } else if (typeof entry === 'string') {
+          const coords = getDefaultDecoCoords(entry);
+          coords.forEach((pt, pIdx) => {
+            result.push({
+              uid: `legacy_${idx}_${pIdx}_${entry}`,
+              id: entry,
+              x: pt.x,
+              y: pt.y,
+              scale: +(pt.scale * fallbackScale).toFixed(2)
+            });
+          });
+        }
+      });
+      return result;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('mask_unity_psv_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const merged = {
+            ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+            ...parsed,
+            player: { ...DEFAULT_STATE.player, ...(parsed.player || {}) },
+            studio: { ...DEFAULT_STATE.studio, ...(parsed.studio || {}) },
+            audio: { ...DEFAULT_STATE.audio, ...(parsed.audio || {}) }
+          };
+          merged.studio.decorations = normalizeDecorationList(merged.studio.decorations, merged.studio.decoScale || 1.0);
+          return merged;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    let state = loadState();
+    state.screen = 'home';
+    state.history = [];
+    if (state.audio) {
+      BGM.userMuted = !!state.audio.userMuted;
+      BGM.volume = typeof state.audio.volume === 'number' ? state.audio.volume : 0.45;
+      SoundFX.enabled = state.audio.sfxEnabled !== false;
+    }
+
+    function saveState() {
+      try {
+        const toSave = { ...state, screen: 'home', history: [] };
+        localStorage.setItem('mask_unity_psv_v1', JSON.stringify(toSave));
+      } catch (e) {}
+    }
+
+    /*************************************************************************
+     * 6. NAVIGASI, MODAL CUSTOM & NOTIFIKASI TOAST
+     *************************************************************************/
+    function navigateTo(nextScreen, pushHistory = true) {
+      SoundFX.click();
+      if (pushHistory && state.screen !== nextScreen) {
+        state.history.push(state.screen);
+      }
+      state.screen = nextScreen;
+      renderApp();
+    }
+
+    function navigateBack() {
+      SoundFX.click();
+      if (state.history.length > 0) {
+        state.screen = state.history.pop();
+      } else {
+        state.screen = 'home';
+      }
+      renderApp();
+    }
+
+    function updateTopStats() {
+      const c = document.getElementById('statCoins');
+      const s = document.getElementById('statStars');
+      const l = document.getElementById('statLevel');
+      if (c) c.textContent = state.coins;
+      if (s) s.textContent = state.stars;
+      if (l) l.textContent = `Thp ${state.unlockedStage}`;
+    }
+
+    function openModal({ icon = '✨', title = '', body = '', buttons = [] }) {
+      const modal = document.getElementById('customModal');
+      document.getElementById('modalIcon').textContent = icon;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = body;
+
+      const actionsEl = document.getElementById('modalActions');
+      actionsEl.innerHTML = '';
+      buttons.forEach(btn => {
+        const b = document.createElement('button');
+        b.className = `btn-game ${btn.style || 'btn-yellow'} px-5 py-2 text-sm font-extrabold`;
+        b.textContent = btn.label;
+        b.onclick = () => {
+          closeModal();
+          if (btn.onClick) btn.onClick();
+        };
+        actionsEl.appendChild(b);
+      });
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('customModal').classList.add('hidden');
+    }
+
+    let toastTimer = null;
+    function showToast(msg, emoji = '✨') {
+      const box = document.getElementById('toastBox');
+      const txt = document.getElementById('toastText');
+      if (!box || !txt) return;
+      box.querySelector('span').textContent = emoji;
+      txt.textContent = msg;
+      box.classList.remove('opacity-0', '-translate-y-3');
+      box.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', '-translate-y-3');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    /*************************************************************************
+     * 7. PENJANA SVG TOPENG HAIWAN DINAMIK (STUDIO, GALERI, EKSPORT PNG)
+     *************************************************************************/
+    function renderMaskSVG(cfg, uid = 'm1') {
+      const {
+        animalId = 'singa',
+        baseColor = '#FFD43B',
+        accentColor = '#FF922B',
+        patternId = 'none',
+        patternColor = '#F76707',
+        shapeId = 'asal',
+        decorations = [],
+        decoScale = 1
+      } = cfg;
+
+      let facePath = 'M72 118 C72 68, 228 68, 228 118 C236 164, 198 196, 150 196 C102 196, 64 164, 72 118 Z';
+      if (shapeId === 'bulat') {
+        facePath = 'M74 132 A76 64 0 1 0 226 132 A76 64 0 1 0 74 132 Z';
+      } else if (shapeId === 'bunga') {
+        facePath = 'M150 68 C178 68, 194 84, 214 96 C234 108, 234 136, 220 156 C208 178, 180 196, 150 196 C120 196, 92 178, 80 156 C66 136, 66 108, 86 96 C106 84, 122 68, 150 68 Z';
+      } else if (shapeId === 'perisai') {
+        facePath = 'M74 84 L226 84 L218 148 C210 176, 178 194, 150 198 C122 194, 90 176, 82 148 Z';
+      }
+
+      const pDefId = `pat_${uid}_${patternId}`;
+      let patternDef = '';
+      if (patternId === 'bintik') {
+        patternDef = `
+          <pattern id="${pDefId}" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="11" cy="11" r="4.2" fill="${patternColor}" opacity="0.48"/>
+          </pattern>`;
+      } else if (patternId === 'jalur') {
+        patternDef = `
+          <pattern id="${pDefId}" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+            <rect x="0" y="0" width="7" height="20" fill="${patternColor}" opacity="0.38"/>
+          </pattern>`;
+      } else if (patternId === 'bunga') {
+        patternDef = `
+          <pattern id="${pDefId}" width="28" height="28" patternUnits="userSpaceOnUse">
+            <circle cx="14" cy="9" r="3.2" fill="${patternColor}" opacity="0.45"/>
+            <circle cx="19" cy="14" r="3.2" fill="${patternColor}" opacity="0.45"/>
+            <circle cx="14" cy="19" r="3.2" fill="${patternColor}" opacity="0.45"/>
+            <circle cx="9" cy="14" r="3.2" fill="${patternColor}" opacity="0.45"/>
+            <circle cx="14" cy="14" r="2.5" fill="#fff3bf" opacity="0.8"/>
+          </pattern>`;
+      } else if (patternId === 'songket') {
+        patternDef = `
+          <pattern id="${pDefId}" width="24" height="24" patternUnits="userSpaceOnUse">
+            <polygon points="12,2 22,12 12,22 2,12" fill="none" stroke="${patternColor}" stroke-width="2.2" opacity="0.5"/>
+            <circle cx="12" cy="12" r="2.6" fill="${patternColor}" opacity="0.6"/>
+          </pattern>`;
+      } else if (patternId === 'ombak') {
+        patternDef = `
+          <pattern id="${pDefId}" width="28" height="16" patternUnits="userSpaceOnUse">
+            <path d="M0 8 Q7 2 14 8 T28 8" fill="none" stroke="${patternColor}" stroke-width="2.5" opacity="0.48"/>
+          </pattern>`;
+      }
+
+      let backLayer = '';
+      let animalDetails = '';
+
+      if (animalId === 'singa') {
+        backLayer = `
+          <g fill="${accentColor}" stroke="#7c471b" stroke-width="3">
+            <circle cx="150" cy="64" r="26"/><circle cx="114" cy="70" r="24"/><circle cx="186" cy="70" r="24"/>
+            <circle cx="84" cy="94" r="23"/><circle cx="216" cy="94" r="23"/>
+            <circle cx="72" cy="128" r="23"/><circle cx="228" cy="128" r="23"/>
+            <circle cx="84" cy="162" r="22"/><circle cx="216" cy="162" r="22"/>
+            <circle cx="116" cy="186" r="22"/><circle cx="184" cy="186" r="22"/>
+            <circle cx="150" cy="192" r="22"/>
+          </g>
+          <circle cx="96" cy="82" r="15" fill="${baseColor}" stroke="#7c471b" stroke-width="3"/>
+          <circle cx="204" cy="82" r="15" fill="${baseColor}" stroke="#7c471b" stroke-width="3"/>
+        `;
+      } else if (animalId === 'panda') {
+        backLayer = `
+          <circle cx="94" cy="78" r="20" fill="${accentColor}" stroke="#2b2d42" stroke-width="3"/>
+          <circle cx="206" cy="78" r="20" fill="${accentColor}" stroke="#2b2d42" stroke-width="3"/>
+        `;
+        animalDetails = `
+          <ellipse cx="114" cy="132" rx="25" ry="20" transform="rotate(-14 114 132)" fill="${accentColor}" opacity="0.88"/>
+          <ellipse cx="186" cy="132" rx="25" ry="20" transform="rotate(14 186 132)" fill="${accentColor}" opacity="0.88"/>
+        `;
+      } else if (animalId === 'arnab') {
+        backLayer = `
+          <g stroke="#7c475c" stroke-width="3">
+            <ellipse cx="114" cy="52" rx="16" ry="44" transform="rotate(-8 114 52)" fill="${baseColor}"/>
+            <ellipse cx="114" cy="54" rx="8" ry="30" transform="rotate(-8 114 54)" fill="${accentColor}"/>
+            <ellipse cx="186" cy="52" rx="16" ry="44" transform="rotate(8 186 52)" fill="${baseColor}"/>
+            <ellipse cx="186" cy="54" rx="8" ry="30" transform="rotate(8 186 54)" fill="${accentColor}"/>
+          </g>
+        `;
+      } else if (animalId === 'harimau') {
+        backLayer = `
+          <g stroke="#6e3b12" stroke-width="3" stroke-linejoin="round">
+            <polygon points="84,96 76,54 116,78" fill="${baseColor}"/>
+            <polygon points="89,90 84,65 108,80" fill="${accentColor}"/>
+            <polygon points="216,96 224,54 184,78" fill="${baseColor}"/>
+            <polygon points="211,90 216,65 192,80" fill="${accentColor}"/>
+          </g>
+        `;
+        animalDetails = `
+          <path d="M138 78 L150 96 L162 78 Z" fill="${accentColor}" opacity="0.85"/>
+          <path d="M74 134 L94 130 L92 140 Z" fill="${accentColor}" opacity="0.85"/>
+          <path d="M226 134 L206 130 L208 140 Z" fill="${accentColor}" opacity="0.85"/>
+        `;
+      } else if (animalId === 'gajah') {
+        backLayer = `
+          <g stroke="#2c5282" stroke-width="3">
+            <ellipse cx="64" cy="128" rx="30" ry="38" fill="${baseColor}"/>
+            <ellipse cx="66" cy="128" rx="18" ry="25" fill="${accentColor}" opacity="0.65"/>
+            <ellipse cx="236" cy="128" rx="30" ry="38" fill="${baseColor}"/>
+            <ellipse cx="234" cy="128" rx="18" ry="25" fill="${accentColor}" opacity="0.65"/>
+          </g>
+        `;
+        animalDetails = `
+          <path d="M138 152 Q136 196 158 202 Q170 202 166 188 Q154 184 156 152" fill="${accentColor}" stroke="#2c5282" stroke-width="2.5"/>
+        `;
+      } else if (animalId === 'burung') {
+        backLayer = `
+          <g stroke="#4c3575" stroke-width="3" stroke-linejoin="round">
+            <polygon points="82,92 78,60 110,76" fill="${accentColor}"/>
+            <polygon points="218,92 222,60 190,76" fill="${accentColor}"/>
+          </g>
+        `;
+        animalDetails = `
+          <circle cx="114" cy="132" r="24" fill="${accentColor}" opacity="0.55"/>
+          <circle cx="186" cy="132" r="24" fill="${accentColor}" opacity="0.55"/>
+        `;
+      }
+
+      const noseAndCheeks = animalId === 'burung'
+        ? `<polygon points="142,148 158,148 150,164" fill="#ff922b" stroke="#7c471b" stroke-width="2"/>`
+        : `
+          <ellipse cx="96" cy="156" rx="11" ry="6" fill="#ff8787" opacity="0.55"/>
+          <ellipse cx="204" cy="156" rx="11" ry="6" fill="#ff8787" opacity="0.55"/>
+          <ellipse cx="150" cy="155" rx="11" ry="7" fill="#5c3a21"/>
+          <path d="M138 166 Q144 173 150 166 Q156 173 162 166" fill="none" stroke="#5c3a21" stroke-width="2.8" stroke-linecap="round"/>
+        `;
+
+      const normalizedDecos = normalizeDecorationList(decorations, decoScale);
+      const isInteractiveStudio = uid === 'studio_live';
+      let decoSVG = '';
+
+      normalizedDecos.forEach(item => {
+        const dId = item.id;
+        const posX = item.x;
+        const posY = item.y;
+        const itemScale = item.scale;
+        const isSelected = isInteractiveStudio && selectedDecoUid === item.uid;
+
+        let innerShape = '';
+        if (dId === 'bunga_raya') {
+          innerShape = `
+            <circle cx="0" cy="-10" r="8" fill="#ff4d6d"/>
+            <circle cx="9.5" cy="-3" r="8" fill="#ff4d6d"/>
+            <circle cx="6" cy="8" r="8" fill="#ff4d6d"/>
+            <circle cx="-6" cy="8" r="8" fill="#ff4d6d"/>
+            <circle cx="-9.5" cy="-3" r="8" fill="#ff4d6d"/>
+            <circle cx="0" cy="0" r="5" fill="#ffd43b"/>`;
+        } else if (dId === 'daun_pakis') {
+          innerShape = `
+            <ellipse cx="0" cy="0" rx="16" ry="7" fill="#51cf66" stroke="#2b8a3e" stroke-width="2"/>
+            <line x1="-12" y1="0" x2="12" y2="0" stroke="#2b8a3e" stroke-width="1.8"/>`;
+        } else if (dId === 'kelopak_teratai') {
+          innerShape = `
+            <ellipse cx="0" cy="0" rx="9" ry="5" fill="#f783ac" stroke="#a61e4d" stroke-width="1.5"/>
+            <ellipse cx="0" cy="-4" rx="5" ry="7" fill="#faa2c1"/>`;
+        } else if (dId === 'bunga_matahari') {
+          innerShape = `
+            <circle cx="0" cy="0" r="12" fill="#fcc419" stroke="#e67700" stroke-width="2"/>
+            <circle cx="0" cy="0" r="6" fill="#663c1f"/>`;
+        } else if (dId === 'mahkota') {
+          innerShape = `
+            <polygon points="-24,14 -28,-8 -10,4 0,-14 10,4 28,-8 24,14" fill="#ffd43b" stroke="#b06d00" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="0" cy="2" r="3.5" fill="#f03e3e"/>
+            <circle cx="-14" cy="4" r="2.5" fill="#339af0"/>
+            <circle cx="14" cy="4" r="2.5" fill="#339af0"/>`;
+        } else if (dId === 'permata') {
+          innerShape = `
+            <polygon points="0,-10 9,0 0,10 -9,0" fill="#3bc9db" stroke="#0b7285" stroke-width="2"/>
+            <polygon points="0,-5 4,0 0,5 -4,0" fill="#99e9f2"/>`;
+        } else if (dId === 'riben') {
+          innerShape = `
+            <polygon points="0,0 -14,-9 -14,9" fill="#ff6b9d" stroke="#a61e4d" stroke-width="2"/>
+            <polygon points="0,0 14,-9 14,9" fill="#ff6b9d" stroke="#a61e4d" stroke-width="2"/>
+            <circle cx="0" cy="0" r="4.5" fill="#ffd43b"/>`;
+        } else if (dId === 'kipas_tradisi') {
+          innerShape = `
+            <path d="M-28 8 A28 28 0 0 1 28 8 Z" fill="#ff922b" stroke="#8c4a19" stroke-width="2"/>
+            <line x1="0" y1="8" x2="-16" y2="-12" stroke="#fff3bf" stroke-width="1.8"/>
+            <line x1="0" y1="8" x2="0" y2="-18" stroke="#fff3bf" stroke-width="1.8"/>
+            <line x1="0" y1="8" x2="16" y2="-12" stroke="#fff3bf" stroke-width="1.8"/>`;
+        } else if (dId === 'bulu_pelepah') {
+          innerShape = `
+            <path d="M0 16 Q-14 -12 0 -28 Q14 -12 0 16 Z" fill="#38d9a9" stroke="#087f5b" stroke-width="2"/>
+            <path d="M-12 18 Q-28 -4 -20 -20 Q-6 -8 -12 18 Z" fill="#ffa94d" stroke="#d9480f" stroke-width="2"/>
+            <path d="M12 18 Q28 -4 20 -20 Q6 -8 12 18 Z" fill="#da77f2" stroke="#862e9c" stroke-width="2"/>`;
+        } else if (dId === 'misai') {
+          innerShape = `
+            <path d="M0 0 Q-12 -8 -24 0 Q-14 7 0 2 Q14 7 24 0 Q12 -8 0 0 Z" fill="#495057"/>`;
+        } else if (dId === 'bintang_kraf') {
+          innerShape = `
+            <polygon points="0,-11 3.3,-3.3 11,-3.3 4.5,2.2 6.8,10 0,5.5 -6.8,10 -4.5,2.2 -11,-3.3 -3.3,-3.3" fill="#ffd43b" stroke="#e67700" stroke-width="1.6"/>`;
+        }
+
+        const selectionRing = isSelected
+          ? `<circle cx="0" cy="0" r="24" fill="rgba(255,255,255,0.22)" stroke="#e64980" stroke-width="2.4" stroke-dasharray="4 3"/>`
+          : '';
+        const hitArea = isInteractiveStudio
+          ? `<circle cx="0" cy="0" r="24" fill="transparent"/>`
+          : '';
+        const dragAttrs = isInteractiveStudio
+          ? `data-deco-uid="${item.uid}" style="cursor: grab; touch-action: none;" onmousedown="startMaskDecoDrag(event, '${item.uid}')" ontouchstart="startMaskDecoDrag(event, '${item.uid}')"`
+          : '';
+
+        decoSVG += `
+          <g ${dragAttrs} transform="translate(${posX}, ${posY}) scale(${itemScale})">
+            ${selectionRing}
+            ${innerShape}
+            ${hitArea}
+          </g>`;
+      });
+
+      const svgIdAttr = isInteractiveStudio ? 'id="studioLiveSvg"' : '';
+
+      return `
+        <svg ${svgIdAttr} viewBox="0 0 300 230" class="w-full h-full overflow-visible drop-shadow-md">
+          <defs>
+            ${patternDef}
+            <mask id="eyeCut_${uid}">
+              <rect x="0" y="0" width="300" height="230" fill="white"/>
+              <ellipse cx="114" cy="132" rx="17" ry="14" fill="black"/>
+              <ellipse cx="186" cy="132" rx="17" ry="14" fill="black"/>
+            </mask>
+          </defs>
+
+          <path d="M68 126 C36 122, 34 152, 68 150" fill="none" stroke="#e9ecef" stroke-width="6" stroke-linecap="round"/>
+          <path d="M232 126 C264 122, 266 152, 232 150" fill="none" stroke="#e9ecef" stroke-width="6" stroke-linecap="round"/>
+
+          ${backLayer}
+
+          <g mask="url(#eyeCut_${uid})">
+            <path d="${facePath}" fill="${baseColor}" stroke="#6b4423" stroke-width="4" stroke-linejoin="round"/>
+            ${patternId !== 'none' ? `<path d="${facePath}" fill="url(#${pDefId})" />` : ''}
+            ${animalDetails}
+            ${noseAndCheeks}
+          </g>
+
+          <ellipse cx="114" cy="132" rx="17" ry="14" fill="none" stroke="#6b4423" stroke-width="3"/>
+          <ellipse cx="186" cy="132" rx="17" ry="14" fill="none" stroke="#6b4423" stroke-width="3"/>
+
+          ${decoSVG}
+        </svg>
+      `;
+    }
+
+    /*************************************************************************
+     * 8. PENILAIAN PRINSIP KESATUAN PSV (LOGIK PEDAGOGI DSKP)
+     *************************************************************************/
+    function evaluateMaskUnity(studioCfg) {
+      let score = 55;
+      const normalized = normalizeDecorationList(studioCfg.decorations, studioCfg.decoScale || 1.0);
+      const selectedDecos = normalized
+        .map(item => DECORATIONS.find(d => d.id === item.id))
+        .filter(Boolean);
+      const hasFlora = selectedDecos.some(d => d.category === 'flora');
+      const hasBuatan = selectedDecos.some(d => d.category === 'buatan');
+      const hasPattern = studioCfg.patternId !== 'none';
+
+      if (hasFlora || hasBuatan) score += 20;
+      if (hasFlora && hasBuatan) score += 8;
+      if (hasPattern) score += 10;
+
+      if (selectedDecos.length >= 2 && selectedDecos.length <= 6) {
+        score += 7;
+      } else if (selectedDecos.length > 6) {
+        score -= 5;
+      }
+
+      score = Math.max(50, Math.min(100, score));
+
+      let subjectsText = 'Fauna Sahaja';
+      if (hasFlora && hasBuatan) {
+        subjectsText = 'Fauna + Flora & Buatan Manusia';
+      } else if (hasFlora) {
+        subjectsText = 'Fauna + Flora';
+      } else if (hasBuatan) {
+        subjectsText = 'Fauna + Buatan Manusia';
+      }
+
+      let feedback = '';
+      if (!hasFlora && !hasBuatan) {
+        feedback = 'Tambah hiasan Flora (bunga/daun) atau Buatan Manusia (mahkota/permata) untuk menggabungkan dua subjek PSV!';
+      } else if (score >= 88) {
+        feedback = 'Cemerlang! Gabungan subjek haiwan, hiasan dan corak berulang membentuk kesatuan yang sangat harmoni.';
+      } else {
+        feedback = 'Bagus! Gabungan dua subjek berjaya diterapkan. Cuba tambah corak berulang untuk markah kesatuan maksimum!';
+      }
+
+      return {
+        score,
+        hasSecondSubject: hasFlora || hasBuatan,
+        subjectsText,
+        feedback
+      };
+    }
+
+    function renderQuizVisual(visualType) {
+      if (visualType === 'unity_vs_chaos') {
+        return `
+          <svg viewBox="0 0 280 86" class="w-full h-20">
+            <rect x="6" y="6" width="126" height="74" rx="14" fill="#ebfbee" stroke="#40c057" stroke-width="2"/>
+            <circle cx="69" cy="40" r="18" fill="#ffd43b" stroke="#e67700" stroke-width="2"/>
+            <circle cx="46" cy="40" r="8" fill="#ff85b3"/><circle cx="92" cy="40" r="8" fill="#ff85b3"/>
+            <text x="69" y="72" text-anchor="middle" font-size="10" font-weight="800" fill="#2b8a3e">Bersatu &amp; Harmoni</text>
+
+            <rect x="148" y="6" width="126" height="74" rx="14" fill="#fff5f5" stroke="#fa5252" stroke-width="2"/>
+            <polygon points="168,20 180,38 158,36" fill="#339af0"/>
+            <rect x="218" y="16" width="22" height="14" transform="rotate(28 218 16)" fill="#be4bdb"/>
+            <circle cx="195" cy="50" r="9" fill="#ff6b6b"/>
+            <text x="211" y="72" text-anchor="middle" font-size="10" font-weight="800" fill="#c92a2a">Berselerak</text>
+          </svg>
+        `;
+      }
+      if (visualType === 'two_subjects') {
+        return `
+          <svg viewBox="0 0 280 86" class="w-full h-20">
+            <rect x="8" y="10" width="76" height="66" rx="14" fill="#fff9db" stroke="#fab005" stroke-width="2"/>
+            <text x="46" y="42" text-anchor="middle" font-size="24">🦁</text>
+            <text x="46" y="64" text-anchor="middle" font-size="9.5" font-weight="800" fill="#8c5811">Subjek 1: Fauna</text>
+
+            <text x="102" y="48" text-anchor="middle" font-size="20" font-weight="900" fill="#40c057">+</text>
+
+            <rect x="120" y="10" width="76" height="66" rx="14" fill="#ebfbee" stroke="#40c057" stroke-width="2"/>
+            <text x="158" y="42" text-anchor="middle" font-size="24">🌺👑</text>
+            <text x="158" y="64" text-anchor="middle" font-size="9.5" font-weight="800" fill="#2b8a3e">Subjek 2: Flora/Kraf</text>
+
+            <text x="210" y="48" text-anchor="middle" font-size="18" font-weight="900" fill="#7950f2">=</text>
+
+            <rect x="224" y="10" width="50" height="66" rx="14" fill="#f3f0ff" stroke="#7950f2" stroke-width="2"/>
+            <text x="249" y="42" text-anchor="middle" font-size="22">🎭</text>
+            <text x="249" y="64" text-anchor="middle" font-size="9" font-weight="800" fill="#5f3dc4">Kesatuan</text>
+          </svg>
+        `;
+      }
+      if (visualType === 'symmetrical_mask') {
+        return `
+          <svg viewBox="0 0 280 86" class="w-full h-20">
+            <ellipse cx="140" cy="44" rx="54" ry="34" fill="#fff0f6" stroke="#d6336c" stroke-width="2.5"/>
+            <ellipse cx="122" cy="42" rx="8" ry="6" fill="#fff" stroke="#d6336c" stroke-width="2"/>
+            <ellipse cx="158" cy="42" rx="8" ry="6" fill="#fff" stroke="#d6336c" stroke-width="2"/>
+            <circle cx="98" cy="34" r="9" fill="#51cf66"/><circle cx="182" cy="34" r="9" fill="#51cf66"/>
+            <line x1="140" y1="6" x2="140" y2="82" stroke="#7950f2" stroke-width="1.8" stroke-dasharray="4 4"/>
+            <text x="52" y="46" text-anchor="middle" font-size="10" font-weight="800" fill="#5f3dc4">Kiri Seimbang</text>
+            <text x="228" y="46" text-anchor="middle" font-size="10" font-weight="800" fill="#5f3dc4">Kanan Seimbang</text>
+          </svg>
+        `;
+      }
+      if (visualType === 'harmony_colors') {
+        return `
+          <svg viewBox="0 0 280 86" class="w-full h-20">
+            <circle cx="72" cy="38" r="22" fill="#ffd43b" stroke="#fff" stroke-width="3"/>
+            <circle cx="116" cy="38" r="22" fill="#ffa94d" stroke="#fff" stroke-width="3"/>
+            <circle cx="160" cy="38" r="22" fill="#ff8787" stroke="#fff" stroke-width="3"/>
+            <circle cx="204" cy="38" r="22" fill="#f783ac" stroke="#fff" stroke-width="3"/>
+            <text x="140" y="75" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5c3409">Rona Warna Harmoni &amp; Sekeluarga</text>
+          </svg>
+        `;
+      }
+      if (visualType === 'pattern_repeat') {
+        return `
+          <svg viewBox="0 0 280 86" class="w-full h-20">
+            <rect x="14" y="14" width="252" height="44" rx="14" fill="#fff9db" stroke="#f59f00" stroke-width="2"/>
+            ${[42, 82, 122, 162, 202, 242].map(cx => `
+              <circle cx="${cx}" cy="36" r="10" fill="#ff6b9d"/>
+              <circle cx="${cx}" cy="36" r="4" fill="#ffd43b"/>
+            `).join('')}
+            <text x="140" y="75" text-anchor="middle" font-size="10.5" font-weight="800" fill="#8c5811">Pengulangan Motif Secara Sekata &amp; Berirama</text>
+          </svg>
+        `;
+      }
+      if (visualType === 'nature_unity') {
+        return `
+          <svg viewBox="0 0 280 86" class="w-full h-20">
+            <g transform="translate(95, 42)">
+              <circle cx="0" cy="-16" r="12" fill="#ff4d6d"/>
+              <circle cx="15" cy="-5" r="12" fill="#ff4d6d"/>
+              <circle cx="9" cy="13" r="12" fill="#ff4d6d"/>
+              <circle cx="-9" cy="13" r="12" fill="#ff4d6d"/>
+              <circle cx="-15" cy="-5" r="12" fill="#ff4d6d"/>
+              <circle cx="0" cy="0" r="7" fill="#ffd43b"/>
+            </g>
+            <text x="192" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#2b8a3e">Kesatuan Alam</text>
+            <text x="192" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="#495057">Susunan kelopak sekata</text>
+          </svg>
+        `;
+      }
+      if (visualType === 'mask_a_vs_b') {
+        return `
+          <svg viewBox="0 0 280 86" class="w-full h-20">
+            <rect x="8" y="6" width="124" height="74" rx="14" fill="#ebfbee" stroke="#40c057" stroke-width="2"/>
+            <ellipse cx="70" cy="40" rx="34" ry="22" fill="#ffd43b" stroke="#8c5811" stroke-width="2"/>
+            <circle cx="58" cy="39" r="5" fill="#fff"/><circle cx="82" cy="39" r="5" fill="#fff"/>
+            <circle cx="70" cy="22" r="6" fill="#ff4d6d"/>
+            <text x="70" y="73" text-anchor="middle" font-size="10" font-weight="800" fill="#2b8a3e">Topeng A (Teratur)</text>
+
+            <rect x="148" y="6" width="124" height="74" rx="14" fill="#fff5f5" stroke="#fa5252" stroke-width="2"/>
+            <ellipse cx="210" cy="40" rx="34" ry="22" fill="#dee2e6" stroke="#495057" stroke-width="2"/>
+            <polygon points="184,26 196,46 178,44" fill="#fa5252"/>
+            <rect x="218" y="24" width="18" height="18" fill="#228be6"/>
+            <text x="210" y="73" text-anchor="middle" font-size="10" font-weight="800" fill="#c92a2a">Topeng B (Bercelaru)</text>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 280 86" class="w-full h-20">
+          <ellipse cx="140" cy="42" rx="52" ry="32" fill="#ffd43b" stroke="#8c5811" stroke-width="2.5"/>
+          <ellipse cx="122" cy="40" rx="8" ry="6" fill="#fff" stroke="#8c5811" stroke-width="2"/>
+          <ellipse cx="158" cy="40" rx="8" ry="6" fill="#fff" stroke="#8c5811" stroke-width="2"/>
+          <polygon points="124,16 132,4 140,14 148,4 156,16" fill="#ff922b" stroke="#8c5811" stroke-width="1.5"/>
+          <circle cx="96" cy="36" r="8" fill="#51cf66"/><circle cx="184" cy="36" r="8" fill="#51cf66"/>
+          <text x="140" y="82" text-anchor="middle" font-size="9.5" font-weight="800" fill="#5c3409">Gubahan Topeng Bersatu &amp; Lengkap</text>
+        </svg>
+      `;
+    }
+
+    /*************************************************************************
+     * 9. SKRIN-SKRIN PERMAINAN
+     *************************************************************************/
+    /* ---------------- SKRIN 1: HALAMAN UTAMA ---------------- */
+    function renderHomeScreen() {
+      const bgmActive = !BGM.userMuted && BGM.volume > 0 && (BGM.isPlaying || (BGM.audio && !BGM.audio.paused));
+      const savedCover = getSavedCoverDataUrl();
+      const initialCoverSrc = savedCover || COVER_CANDIDATES[0];
+
+      return `
+        <div class="flex-1 w-full h-full relative overflow-hidden animate-pop select-none">
+
+          <!-- LAPISAN 1: GAMBAR MUKA DEPAN SEBENAR PENUH SKRIN (1000446819.jpg / Base64 / Pilihan Pengguna) -->
+          <div id="photoCoverLayer" class="absolute inset-0 w-full h-full overflow-hidden">
+            <div id="coverAspectStage" class="absolute inset-0 w-full h-full">
+              <img
+                id="officialCoverImg"
+                src="${initialCoverSrc}"
+                data-try-idx="0"
+                draggable="false"
+                onload="syncCoverStageAspect()"
+                onerror="handleCoverImgFallback(this)"
+                alt="MASK UNITY: Jom Cipta Topeng Haiwan!"
+                class="w-full h-full object-fill block pointer-events-none select-none"
+              />
+
+              <!-- 1. Butang Muzik Latar (Kiri Atas) -->
+              <button
+                type="button"
+                onclick="toggleBGM()"
+                title="Muzik Latar ON/OFF"
+                aria-label="Muzik Latar"
+                style="left: 4.0%; top: 1.6%; width: 13.0%; height: 8.6%;"
+                class="cover-hotspot rounded-full flex items-end justify-center"
+              >
+                <span id="coverImgBgmSlash" class="${bgmActive ? 'hidden' : ''} bg-rose-600 text-white text-[9px] font-black px-1.5 py-0.2 rounded-full border border-white shadow-sm mb-0.5 pointer-events-none">
+                  OFF
+                </span>
+              </button>
+
+              <!-- 2. Butang Tetapan Bunyi & Gambar Cover (Kanan Atas) -->
+              <button
+                type="button"
+                onclick="openSettingsModal()"
+                title="Tetapan Bunyi & Gambar Cover"
+                aria-label="Tetapan Bunyi"
+                style="right: 4.0%; top: 1.6%; width: 13.0%; height: 8.6%;"
+                class="cover-hotspot rounded-full"
+              ></button>
+
+              <!-- 3. Butang Utama MULA (Tengah Bawah) -->
+              <button
+                type="button"
+                onclick="startAdventureFromHome()"
+                title="Mula Permainan"
+                aria-label="MULA"
+                style="left: 21.0%; top: 74.8%; width: 58.0%; height: 12.0%;"
+                class="cover-hotspot rounded-full"
+              ></button>
+
+              <!-- 4. Butang Kuiz (Bawah Kiri) -->
+              <button
+                type="button"
+                onclick="startAdventureQuiz()"
+                title="Kuiz Prinsip Kesatuan"
+                aria-label="Kuiz"
+                style="left: 5.8%; top: 87.6%; width: 27.5%; height: 9.5%;"
+                class="cover-hotspot rounded-full"
+              ></button>
+
+              <!-- 5. Butang Kedai (Bawah Tengah) -->
+              <button
+                type="button"
+                onclick="startAdventureShop()"
+                title="Kedai Hiasan"
+                aria-label="Kedai"
+                style="left: 35.2%; top: 87.6%; width: 29.6%; height: 9.5%;"
+                class="cover-hotspot rounded-full"
+              ></button>
+
+              <!-- 6. Butang Panduan (Bawah Kanan) -->
+              <button
+                type="button"
+                onclick="navigateTo('guide')"
+                title="Panduan PSV"
+                aria-label="Panduan"
+                style="right: 5.8%; top: 87.6%; width: 27.5%; height: 9.5%;"
+                class="cover-hotspot rounded-full"
+              ></button>
+            </div>
+          </div>
+
+          <!-- LAPISAN 2: REPLIKA VEKTOR SEPADAN GAMBAR RUJUKAN (JIKA FAIL GAMBAR BELUM DIMASUKKAN) -->
+          <div id="fallbackVectorCover" class="hidden absolute inset-0 w-full h-full overflow-hidden">
+            <svg viewBox="0 0 400 600" preserveAspectRatio="none" class="w-full h-full block">
+              <defs>
+                <linearGradient id="refSkyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6dc6ff"/>
+                  <stop offset="65%" stop-color="#9edbff"/>
+                  <stop offset="100%" stop-color="#c9eeff"/>
+                </linearGradient>
+                <linearGradient id="refMeadowGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#76cc33"/>
+                  <stop offset="55%" stop-color="#5eb522"/>
+                  <stop offset="100%" stop-color="#489914"/>
+                </linearGradient>
+                <linearGradient id="refWoodGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#c97b3a"/>
+                  <stop offset="55%" stop-color="#b06327"/>
+                  <stop offset="100%" stop-color="#8f4b18"/>
+                </linearGradient>
+                <linearGradient id="refMaskBlue" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#82d4ff"/>
+                  <stop offset="48%" stop-color="#3da5ff"/>
+                  <stop offset="100%" stop-color="#1e73db"/>
+                </linearGradient>
+                <linearGradient id="refUnityGold" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fff066"/>
+                  <stop offset="52%" stop-color="#ffd014"/>
+                  <stop offset="100%" stop-color="#f59b00"/>
+                </linearGradient>
+                <linearGradient id="refRibbonGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#a855f7"/>
+                  <stop offset="100%" stop-color="#7322c4"/>
+                </linearGradient>
+                <linearGradient id="refMulaBtn" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffe14d"/>
+                  <stop offset="50%" stop-color="#ffbe1a"/>
+                  <stop offset="100%" stop-color="#f29400"/>
+                </linearGradient>
+                <linearGradient id="refKuizBtn" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#b36bff"/>
+                  <stop offset="100%" stop-color="#7c2ae8"/>
+                </linearGradient>
+                <linearGradient id="refKedaiBtn" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#9be33b"/>
+                  <stop offset="100%" stop-color="#5ca814"/>
+                </linearGradient>
+                <linearGradient id="refPanduanBtn" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#57b8ff"/>
+                  <stop offset="100%" stop-color="#1978d6"/>
+                </linearGradient>
+                <linearGradient id="refCircleBtn" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#69c0ff"/>
+                  <stop offset="100%" stop-color="#2575d6"/>
+                </linearGradient>
+              </defs>
+
+              <rect width="400" height="600" fill="url(#refSkyGrad)"/>
+              <g fill="#ffffff" opacity="0.95">
+                <circle cx="332" cy="18" r="22"/><circle cx="362" cy="14" r="28"/><circle cx="390" cy="22" r="20"/>
+                <rect x="325" y="18" width="75" height="22" rx="11"/>
+                <circle cx="14" cy="248" r="22"/><circle cx="44" cy="240" r="28"/><circle cx="72" cy="250" r="20"/>
+                <rect x="0" y="246" width="84" height="22" rx="11"/>
+                <circle cx="315" cy="236" r="20"/><circle cx="344" cy="228" r="26"/><circle cx="372" cy="238" r="18"/>
+                <rect x="305" y="234" width="76" height="20" rx="10"/>
+              </g>
+
+              <g stroke="#4f3b5c" stroke-width="2" stroke-linejoin="round">
+                <rect x="260" y="24" width="22" height="24" fill="#f3e5f5"/>
+                <polygon points="256,24 271,8 286,24" fill="#f078a8"/>
+                <line x1="271" y1="0" x2="271" y2="8" stroke="#593008" stroke-width="2"/>
+                <polygon points="271,0 286,4 271,8" fill="#f078a8"/>
+
+                <rect x="136" y="256" width="24" height="44" fill="#efe0f2"/>
+                <polygon points="132,256 148,236 164,256" fill="#f078a8"/>
+                <rect x="145" y="268" width="6" height="10" rx="3" fill="#6aa8ff"/>
+              </g>
+
+              <g stroke="#4f3b5c" stroke-width="2.2" stroke-linejoin="round">
+                <rect x="292" y="226" width="84" height="96" fill="#ede0f0"/>
+                <rect x="278" y="210" width="26" height="112" fill="#f6eaf8"/>
+                <rect x="364" y="214" width="24" height="108" fill="#f6eaf8"/>
+                <rect x="314" y="192" width="38" height="130" fill="#fbf2fc"/>
+                <polygon points="274,210 291,182 308,210" fill="#f078a8"/>
+                <polygon points="309,192 333,158 357,192" fill="#e8649a"/>
+                <polygon points="360,214 376,186 392,214" fill="#f078a8"/>
+                <line x1="333" y1="146" x2="333" y2="158" stroke="#4f3b5c" stroke-width="2"/>
+                <polygon points="333,146 348,150 333,154" fill="#f078a8"/>
+                <rect x="328" y="210" width="10" height="18" rx="5" fill="#6aa8ff"/>
+                <rect x="287" y="226" width="8" height="14" rx="4" fill="#6aa8ff"/>
+                <rect x="372" y="230" width="8" height="14" rx="4" fill="#6aa8ff"/>
+              </g>
+
+              <ellipse cx="90" cy="340" rx="180" ry="78" fill="#77cc38"/>
+              <ellipse cx="320" cy="336" rx="180" ry="82" fill="#6bc22d"/>
+              <g fill="#5cb524" stroke="#2d5e12" stroke-width="2">
+                <circle cx="88" cy="295" r="28"/><circle cx="114" cy="304" r="22"/>
+                <circle cx="242" cy="296" r="26"/><circle cx="268" cy="304" r="20"/>
+              </g>
+
+              <g stroke="#29570f" stroke-width="2.5">
+                <rect x="0" y="110" width="22" height="220" fill="#8f5426"/>
+                <circle cx="18" cy="34" r="56" fill="#5ab828"/>
+                <circle cx="62" cy="68" r="36" fill="#6bc934"/>
+                <circle cx="12" cy="108" r="42" fill="#4da31e"/>
+
+                <rect x="378" y="110" width="22" height="220" fill="#8f5426"/>
+                <circle cx="382" cy="34" r="56" fill="#5ab828"/>
+                <circle cx="338" cy="68" r="36" fill="#6bc934"/>
+                <circle cx="388" cy="108" r="42" fill="#4da31e"/>
+              </g>
+
+              <g fill="#cf8b46" stroke="#593210" stroke-width="2.2" stroke-linejoin="round">
+                <rect x="0" y="330" width="400" height="9"/>
+                <rect x="0" y="350" width="400" height="9"/>
+                <rect x="14" y="316" width="14" height="54" rx="5"/>
+                <rect x="52" y="316" width="14" height="54" rx="5"/>
+                <rect x="90" y="316" width="14" height="54" rx="5"/>
+                <rect x="296" y="316" width="14" height="54" rx="5"/>
+                <rect x="334" y="316" width="14" height="54" rx="5"/>
+                <rect x="372" y="316" width="14" height="54" rx="5"/>
+              </g>
+
+              <path d="M0 364 Q200 348 400 364 L400 600 L0 600 Z" fill="url(#refMeadowGrad)"/>
+              <path d="M126 364 C118 422, 82 480, 62 545 L338 545 C318 480, 282 422, 274 364 Z" fill="#f2ca8c" stroke="#c9954c" stroke-width="2.5"/>
+
+              <g transform="translate(34, 188) rotate(-14)" stroke="#4a2508" stroke-width="2">
+                <ellipse cx="-10" cy="-6" rx="12" ry="8" fill="#ff9f1c"/>
+                <ellipse cx="-8" cy="6" rx="9" ry="6" fill="#ffcf33"/>
+                <ellipse cx="10" cy="-6" rx="12" ry="8" fill="#ff9f1c"/>
+                <ellipse cx="8" cy="6" rx="9" ry="6" fill="#ffcf33"/>
+                <rect x="-2" y="-9" width="4" height="18" rx="2" fill="#4a2508"/>
+              </g>
+              <g transform="translate(66, 236) rotate(12) scale(0.65)" stroke="#4a2508" stroke-width="2.2">
+                <ellipse cx="-10" cy="-6" rx="12" ry="8" fill="#ffbf24"/>
+                <ellipse cx="10" cy="-6" rx="12" ry="8" fill="#ffbf24"/>
+                <ellipse cx="-8" cy="5" rx="9" ry="6" fill="#ffe066"/>
+                <ellipse cx="8" cy="5" rx="9" ry="6" fill="#ffe066"/>
+                <rect x="-2" y="-8" width="4" height="16" rx="2" fill="#4a2508"/>
+              </g>
+              <g transform="translate(366, 284) rotate(16)" stroke="#381063" stroke-width="2">
+                <ellipse cx="-10" cy="-6" rx="12" ry="8" fill="#9c42f5"/>
+                <ellipse cx="-8" cy="6" rx="9" ry="6" fill="#c084fc"/>
+                <ellipse cx="10" cy="-6" rx="12" ry="8" fill="#9c42f5"/>
+                <ellipse cx="8" cy="6" rx="9" ry="6" fill="#c084fc"/>
+                <rect x="-2" y="-9" width="4" height="18" rx="2" fill="#381063"/>
+              </g>
+
+              <g>
+                <g stroke="#234d0d" stroke-width="2.5" stroke-linejoin="round">
+                  <path d="M72 72 C42 56, 34 74, 62 90 Z" fill="#5cb82a"/>
+                  <path d="M66 102 C32 98, 30 120, 62 122 Z" fill="#499e1d"/>
+                  <path d="M76 132 C44 138, 48 158, 80 148 Z" fill="#5cb82a"/>
+                  <path d="M328 72 C358 56, 366 74, 338 90 Z" fill="#5cb82a"/>
+                  <path d="M334 102 C368 98, 370 120, 338 122 Z" fill="#499e1d"/>
+                  <path d="M324 132 C356 138, 352 158, 320 148 Z" fill="#5cb82a"/>
+                </g>
+
+                <g fill="url(#refWoodGrad)" stroke="#4f2708" stroke-width="3" stroke-linejoin="round">
+                  <rect x="76" y="42" width="248" height="40" rx="14"/>
+                  <rect x="64" y="76" width="272" height="44" rx="15"/>
+                  <rect x="70" y="114" width="260" height="44" rx="15"/>
+                </g>
+
+                <g transform="translate(162, 34) rotate(-14)">
+                  <polygon points="-20,12 -24,-8 -8,2 0,-13 8,2 24,-8 20,12" fill="#ffd426" stroke="#593008" stroke-width="2.8" stroke-linejoin="round"/>
+                  <circle cx="-24" cy="-9" r="3.5" fill="#ffe666" stroke="#593008" stroke-width="2"/>
+                  <circle cx="0" cy="-14" r="4" fill="#ffe666" stroke="#593008" stroke-width="2"/>
+                  <circle cx="24" cy="-9" r="3.5" fill="#ffe666" stroke="#593008" stroke-width="2"/>
+                </g>
+
+                <text x="200" y="96" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="60" fill="url(#refMaskBlue)" stroke="#163b73" stroke-width="10" paint-order="stroke fill">MASK</text>
+                <text x="200" y="152" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="64" fill="url(#refUnityGold)" stroke="#592d08" stroke-width="11" paint-order="stroke fill">UNITY</text>
+
+                <g>
+                  <polygon points="68,166 100,162 96,194 64,198 76,181" fill="#6720a8" stroke="#3b0d69" stroke-width="2.5" stroke-linejoin="round"/>
+                  <polygon points="332,166 300,162 304,194 336,198 324,181" fill="#6720a8" stroke="#3b0d69" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M84 164 Q200 150 316 164 L312 194 Q200 180 88 194 Z" fill="url(#refRibbonGrad)" stroke="#3b0d69" stroke-width="2.8" stroke-linejoin="round"/>
+                  <text x="200" y="182" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="18.5" fill="#ffffff" stroke="#3b0d69" stroke-width="3.5" paint-order="stroke fill">Jom Cipta Topeng Haiwan!</text>
+                </g>
+              </g>
+
+              <g onclick="selectAnimalForStudio('singa')" style="cursor:pointer">
+                <path d="M168 292 L138 258" stroke="#ffcc33" stroke-width="24" stroke-linecap="round"/>
+                <path d="M168 292 L138 258" stroke="#593008" stroke-width="29" stroke-linecap="round" opacity="0.2"/>
+                <circle cx="134" cy="252" r="15" fill="#ffcc33" stroke="#593008" stroke-width="2.5"/>
+                <circle cx="134" cy="253" r="6" fill="#d97218"/>
+                <ellipse cx="200" cy="316" rx="34" ry="38" fill="#ffcc33" stroke="#593008" stroke-width="2.5"/>
+                <circle cx="200" cy="242" r="52" fill="#d97218" stroke="#593008" stroke-width="2.8"/>
+                <ellipse cx="200" cy="246" rx="37" ry="33" fill="#ffcc33" stroke="#593008" stroke-width="2.5"/>
+                <path d="M165 236 Q182 224 200 234 Q218 224 235 236 Q231 252 200 248 Q169 252 165 236 Z" fill="#ffe033" stroke="#995700" stroke-width="2.4"/>
+                <path d="M176 240 Q183 232 190 240 M210 240 Q217 232 224 240" fill="none" stroke="#4a2505" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="200" cy="252" rx="6" ry="4" fill="#593008"/>
+                <path d="M187 260 Q200 276 213 260 Z" fill="#d93848" stroke="#593008" stroke-width="2.2"/>
+              </g>
+
+              <g onclick="selectAnimalForStudio('panda')" style="cursor:pointer">
+                <path d="M64 352 L34 316" stroke="#262626" stroke-width="22" stroke-linecap="round"/>
+                <circle cx="30" cy="310" r="14" fill="#262626"/>
+                <circle cx="30" cy="311" r="6" fill="#d9a077"/>
+                <ellipse cx="76" cy="426" rx="16" ry="12" fill="#262626"/>
+                <ellipse cx="114" cy="422" rx="15" ry="11" fill="#262626"/>
+                <ellipse cx="95" cy="378" rx="34" ry="38" fill="#ffffff" stroke="#262626" stroke-width="2.5"/>
+                <path d="M65 362 L125 362 L130 416 L60 416 Z" fill="#2b7de9" stroke="#143970" stroke-width="2.5" stroke-linejoin="round"/>
+                <rect x="70" y="346" width="10" height="20" fill="#2b7de9" stroke="#143970" stroke-width="2"/>
+                <rect x="110" y="346" width="10" height="20" fill="#2b7de9" stroke="#143970" stroke-width="2"/>
+                <circle cx="75" cy="364" r="3" fill="#ffd43b"/>
+                <circle cx="115" cy="364" r="3" fill="#ffd43b"/>
+                <circle cx="95" cy="392" r="6" fill="#ffffff"/>
+                <circle cx="88" cy="384" r="2.5" fill="#ffffff"/><circle cx="95" cy="382" r="2.5" fill="#ffffff"/><circle cx="102" cy="384" r="2.5" fill="#ffffff"/>
+                <ellipse cx="132" cy="366" rx="12" ry="10" fill="#262626"/>
+                <circle cx="58" cy="276" r="14" fill="#262626"/><circle cx="130" cy="276" r="14" fill="#262626"/>
+                <ellipse cx="94" cy="308" rx="42" ry="35" fill="#ffffff" stroke="#262626" stroke-width="2.5"/>
+                <path d="M56 300 Q76 286 94 296 Q112 286 132 300 Q128 318 94 314 Q60 318 56 300 Z" fill="#262626"/>
+                <ellipse cx="76" cy="304" rx="12" ry="9" fill="#ffffff"/><ellipse cx="112" cy="304" rx="12" ry="9" fill="#ffffff"/>
+                <path d="M70 305 Q76 298 82 305 M106 305 Q112 298 118 305" fill="none" stroke="#262626" stroke-width="2.8" stroke-linecap="round"/>
+                <ellipse cx="94" cy="316" rx="5.5" ry="3.8" fill="#262626"/>
+                <path d="M82 323 Q94 337 106 323 Z" fill="#d93848" stroke="#262626" stroke-width="2"/>
+              </g>
+
+              <g onclick="selectAnimalForStudio('arnab')" style="cursor:pointer">
+                <ellipse cx="290" cy="242" rx="11" ry="34" fill="#ffffff" stroke="#4a3540" stroke-width="2.5"/>
+                <ellipse cx="290" cy="244" rx="5.5" ry="24" fill="#ffb3cf"/>
+                <ellipse cx="322" cy="242" rx="11" ry="34" fill="#ffffff" stroke="#4a3540" stroke-width="2.5"/>
+                <ellipse cx="322" cy="244" rx="5.5" ry="24" fill="#ffb3cf"/>
+                <path d="M276 356 L254 334" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/>
+                <path d="M336 356 L360 330" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/>
+                <ellipse cx="306" cy="376" rx="30" ry="36" fill="#ffffff" stroke="#4a3540" stroke-width="2.5"/>
+                <path d="M280 360 L332 360 L338 416 L274 416 Z" fill="#ff6ba8" stroke="#8c1d4c" stroke-width="2.5" stroke-linejoin="round"/>
+                <circle cx="306" cy="388" r="5" fill="#ffd43b"/>
+                <circle cx="306" cy="381" r="4" fill="#ffffff"/><circle cx="313" cy="386" r="4" fill="#ffffff"/><circle cx="310" cy="394" r="4" fill="#ffffff"/><circle cx="302" cy="394" r="4" fill="#ffffff"/><circle cx="299" cy="386" r="4" fill="#ffffff"/>
+                <ellipse cx="306" cy="306" rx="38" ry="32" fill="#ffffff" stroke="#4a3540" stroke-width="2.5"/>
+                <path d="M271 298 Q288 285 306 295 Q324 285 341 298 Q337 316 306 311 Q275 316 271 298 Z" fill="#ff6ba8" stroke="#8c1d4c" stroke-width="2.4"/>
+                <g transform="translate(332, 286)">
+                  <circle cx="0" cy="-5" r="4" fill="#ffd43b"/><circle cx="5" cy="-1" r="4" fill="#ffd43b"/><circle cx="3" cy="4" r="4" fill="#ffd43b"/><circle cx="-3" cy="4" r="4" fill="#ffd43b"/><circle cx="-5" cy="-1" r="4" fill="#ffd43b"/>
+                  <circle cx="0" cy="0" r="2.8" fill="#ff922b"/>
+                </g>
+                <path d="M283 303 Q289 296 295 303 M317 303 Q323 296 329 303" fill="none" stroke="#4a3540" stroke-width="2.8" stroke-linecap="round"/>
+                <ellipse cx="306" cy="314" rx="4.5" ry="3.2" fill="#ff85b3"/>
+                <path d="M295 320 Q306 333 317 320 Z" fill="#d93848" stroke="#4a3540" stroke-width="2"/>
+              </g>
+
+              <g onclick="selectAnimalForStudio('harimau')" style="cursor:pointer">
+                <path d="M234 428 Q276 416 296 436 Q276 456 234 446 Z" fill="#e86f24" stroke="#592608" stroke-width="2.5"/>
+                <path d="M278 424 Q292 430 296 436 Q290 444 276 446 Z" fill="#fff5e1"/>
+                <path d="M164 402 L136 382" stroke="#8c38d9" stroke-width="20" stroke-linecap="round"/>
+                <circle cx="132" cy="378" r="10" fill="#e86f24" stroke="#592608" stroke-width="2"/>
+                <path d="M234 402 L262 382" stroke="#8c38d9" stroke-width="20" stroke-linecap="round"/>
+                <circle cx="266" cy="378" r="10" fill="#e86f24" stroke="#592608" stroke-width="2"/>
+                <path d="M162 384 L236 384 L242 444 L156 444 Z" fill="#8c38d9" stroke="#3c1066" stroke-width="2.5" stroke-linejoin="round"/>
+                <line x1="191" y1="386" x2="191" y2="402" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="207" y1="386" x2="207" y2="402" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="199" cy="422" r="6.5" fill="#e5dbff"/>
+                <circle cx="191" cy="413" r="2.6" fill="#e5dbff"/><circle cx="199" cy="411" r="2.6" fill="#e5dbff"/><circle cx="207" cy="413" r="2.6" fill="#e5dbff"/>
+                <polygon points="156,336 154,296 186,318" fill="#e86f24" stroke="#592608" stroke-width="2.5" stroke-linejoin="round"/>
+                <polygon points="161,330 160,308 178,320" fill="#fff5e1"/>
+                <polygon points="242,336 244,296 212,318" fill="#e86f24" stroke="#592608" stroke-width="2.5" stroke-linejoin="round"/>
+                <polygon points="237,330 238,308 220,320" fill="#fff5e1"/>
+                <ellipse cx="199" cy="348" rx="44" ry="35" fill="#e86f24" stroke="#592608" stroke-width="2.5"/>
+                <path d="M157 352 Q178 344 199 356 Q220 344 241 352 Q235 382 199 382 Q163 382 157 352 Z" fill="#fff5e1"/>
+                <path d="M158 338 Q178 324 199 335 Q220 324 240 338 Q236 356 199 351 Q162 356 158 338 Z" fill="#8c38d9" stroke="#3c1066" stroke-width="2.5"/>
+                <circle cx="180" cy="343" r="8.5" fill="#3b1d08"/><circle cx="182" cy="340" r="3" fill="#ffffff"/>
+                <path d="M210 344 Q217 336 224 344" fill="none" stroke="#f3d9fa" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="199" cy="356" rx="5" ry="3.5" fill="#4a2205"/>
+                <path d="M187 362 Q199 376 211 362 Z" fill="#d93848" stroke="#592608" stroke-width="2"/>
+              </g>
+
+              <g stroke="#29570f" stroke-width="1.8">
+                <g transform="translate(46, 472)">
+                  <circle cx="0" cy="-7" r="6" fill="#ff6b9d"/><circle cx="7" cy="-2" r="6" fill="#ff6b9d"/><circle cx="4" cy="6" r="6" fill="#ff6b9d"/><circle cx="-4" cy="6" r="6" fill="#ff6b9d"/><circle cx="-7" cy="-2" r="6" fill="#ff6b9d"/>
+                  <circle cx="0" cy="0" r="4" fill="#ffd43b"/>
+                </g>
+                <g transform="translate(22, 496)">
+                  <circle cx="0" cy="-7" r="6" fill="#ffd43b"/><circle cx="7" cy="-2" r="6" fill="#ffd43b"/><circle cx="4" cy="6" r="6" fill="#ffd43b"/><circle cx="-4" cy="6" r="6" fill="#ffd43b"/><circle cx="-7" cy="-2" r="6" fill="#ffd43b"/>
+                  <circle cx="0" cy="0" r="4" fill="#ff922b"/>
+                </g>
+                <g transform="translate(352, 470)">
+                  <circle cx="0" cy="-7" r="6" fill="#ff6b9d"/><circle cx="7" cy="-2" r="6" fill="#ff6b9d"/><circle cx="4" cy="6" r="6" fill="#ff6b9d"/><circle cx="-4" cy="6" r="6" fill="#ff6b9d"/><circle cx="-7" cy="-2" r="6" fill="#ff6b9d"/>
+                  <circle cx="0" cy="0" r="4" fill="#ffd43b"/>
+                </g>
+                <g transform="translate(374, 498)">
+                  <circle cx="0" cy="-7" r="6" fill="#ffd43b"/><circle cx="7" cy="-2" r="6" fill="#ffd43b"/><circle cx="4" cy="6" r="6" fill="#ffd43b"/><circle cx="-4" cy="6" r="6" fill="#ffd43b"/><circle cx="-7" cy="-2" r="6" fill="#ffd43b"/>
+                  <circle cx="0" cy="0" r="4" fill="#ff922b"/>
+                </g>
+              </g>
+
+              <g onclick="toggleBGM()" style="cursor:pointer">
+                <circle cx="43" cy="36" r="24" fill="url(#refCircleBtn)" stroke="#1a3a6c" stroke-width="3"/>
+                <circle cx="43" cy="36" r="20" fill="none" stroke="#9ad4ff" stroke-width="2"/>
+                <path d="M39 44V31l12-3v13" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="36.5" cy="44.5" r="3.6" fill="#ffffff"/>
+                <circle cx="48.5" cy="41.5" r="3.6" fill="#ffffff"/>
+              </g>
+
+              <g onclick="openSettingsModal()" style="cursor:pointer">
+                <circle cx="357" cy="36" r="24" fill="url(#refCircleBtn)" stroke="#1a3a6c" stroke-width="3"/>
+                <circle cx="357" cy="36" r="20" fill="none" stroke="#9ad4ff" stroke-width="2"/>
+                <path d="M346 32h4.5l5.5-4.5v17l-5.5-4.5H346z" fill="#ffffff"/>
+                <path d="M360 31.5a6 6 0 0 1 0 9M363.5 28.5a10 10 0 0 1 0 15" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+
+              <g onclick="startAdventureFromHome()" style="cursor:pointer">
+                <rect x="86" y="452" width="228" height="64" rx="32" fill="url(#refMulaBtn)" stroke="#593008" stroke-width="3.5"/>
+                <rect x="91" y="456" width="218" height="54" rx="27" fill="none" stroke="#fff3a1" stroke-width="2.2"/>
+                <polygon points="124,470 148,484 124,498" fill="#ffffff" stroke="#593008" stroke-width="3" stroke-linejoin="round"/>
+                <text x="222" y="498" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="40" fill="#ffffff" stroke="#593008" stroke-width="6" paint-order="stroke fill">MULA</text>
+              </g>
+
+              <g onclick="startAdventureQuiz()" style="cursor:pointer">
+                <rect x="26" y="528" width="106" height="50" rx="25" fill="url(#refKuizBtn)" stroke="#381063" stroke-width="3"/>
+                <rect x="30" y="531" width="98" height="42" rx="21" fill="none" stroke="#e2c2ff" stroke-width="1.8"/>
+                <text x="48" y="562" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="26" fill="#ffffff" stroke="#381063" stroke-width="3.5" paint-order="stroke fill">?</text>
+                <text x="88" y="560" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="21" fill="#ffffff" stroke="#381063" stroke-width="3.5" paint-order="stroke fill">Kuiz</text>
+              </g>
+
+              <g onclick="startAdventureShop()" style="cursor:pointer">
+                <rect x="143" y="528" width="114" height="50" rx="25" fill="url(#refKedaiBtn)" stroke="#255407" stroke-width="3"/>
+                <rect x="147" y="531" width="106" height="42" rx="21" fill="none" stroke="#d9f99d" stroke-width="1.8"/>
+                <path d="M158 544h4l3 12h12l2.5-8h-13" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="166" cy="560" r="2.2" fill="#ffffff"/><circle cx="176" cy="560" r="2.2" fill="#ffffff"/>
+                <text x="214" y="560" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="21" fill="#ffffff" stroke="#255407" stroke-width="3.5" paint-order="stroke fill">Kedai</text>
+              </g>
+
+              <g onclick="navigateTo('guide')" style="cursor:pointer">
+                <rect x="268" y="528" width="106" height="50" rx="25" fill="url(#refPanduanBtn)" stroke="#123d73" stroke-width="3"/>
+                <rect x="272" y="531" width="98" height="42" rx="21" fill="none" stroke="#bae6fd" stroke-width="1.8"/>
+                <path d="M280 545q6-2 10 1v12q-4-3-10-1zM300 545q-6-2-10 1v12q4-3 10-1z" fill="#ffffff"/>
+                <text x="336" y="560" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="18.5" fill="#ffffff" stroke="#123d73" stroke-width="3.5" paint-order="stroke fill">Panduan</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      `;
+    }
+
+    function startAdventureFromHome() {
+      BGM.start();
+      navigateTo('map');
+    }
+
+    function startAdventureQuiz() {
+      BGM.start();
+      startQuiz();
+    }
+
+    function startAdventureShop() {
+      BGM.start();
+      navigateTo('shop');
+    }
+
+    function openSettingsModal() {
+      SoundFX.click();
+      const bgmActive = BGM.isPlaying && !BGM.userMuted && BGM.volume > 0;
+      const volPct = Math.round(BGM.volume * 100);
+      const hasCustomCover = !!getSavedCoverDataUrl();
+
+      openModal({
+        icon: '⚙️',
+        title: 'Tetapan Permainan',
+        body: `
+          <div class="text-left space-y-2.5 mt-2">
+            <div class="flex items-center justify-between bg-amber-50 p-2.5 rounded-2xl border border-amber-200">
+              <div>
+                <div class="text-xs font-extrabold text-amber-950">🎵 Muzik Latar</div>
+                <div class="text-[10px] font-bold text-amber-700">Melodi Taman Fantasi</div>
+              </div>
+              <button id="modalBgmStatus" onclick="toggleBGM()" class="btn-game ${bgmActive ? 'btn-green' : 'btn-cream'} px-4 py-1.5 text-xs font-extrabold">
+                ${bgmActive ? 'ON 🎵' : 'OFF 🔇'}
+              </button>
+            </div>
+
+            <div class="bg-emerald-50 p-2.5 rounded-2xl border border-emerald-200">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-extrabold text-emerald-950">🎚️ Kelantangan Muzik</span>
+                <span id="modalVolPercent" class="text-xs font-black text-emerald-700">${volPct}%</span>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                step="5"
+                value="${volPct}"
+                oninput="BGM.setVolume(this.value / 100)"
+                class="w-full accent-emerald-600 cursor-pointer"
+              />
+            </div>
+
+            <div class="flex items-center justify-between bg-cyan-50 p-2.5 rounded-2xl border border-cyan-200">
+              <div>
+                <div class="text-xs font-extrabold text-cyan-950">🔔 Kesan Bunyi (SFX)</div>
+                <div class="text-[10px] font-bold text-cyan-700">Bunyi butang &amp; ganjaran</div>
+              </div>
+              <button id="modalSfxStatus" onclick="toggleSound()" class="btn-game ${SoundFX.enabled ? 'btn-turquoise' : 'btn-cream'} px-4 py-1.5 text-xs font-extrabold">
+                ${SoundFX.enabled ? 'ON 🔊' : 'OFF 🔈'}
+              </button>
+            </div>
+
+            <div class="bg-purple-50 p-2.5 rounded-2xl border border-purple-200">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-extrabold text-purple-950">🖼️ Gambar Muka Depan</div>
+                  <div class="text-[10px] font-bold text-purple-700">Pasang gambar cover rujukan</div>
+                </div>
+                <div class="flex items-center gap-1">
+                  ${hasCustomCover ? `<button type="button" onclick="closeModal(); clearSavedCoverImage();" class="btn-game btn-cream px-2.5 py-1.5 text-[11px] font-extrabold text-rose-600">Reset</button>` : ''}
+                  <button type="button" onclick="closeModal(); triggerPickCoverImage();" class="btn-game btn-purple px-3 py-1.5 text-xs font-extrabold">
+                    Pilih Gambar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+        buttons: [
+          {
+            label: '💡 Panduan',
+            style: 'btn-turquoise',
+            onClick: () => navigateTo('guide')
+          },
+          {
+            label: 'Selesai',
+            style: 'btn-yellow'
+          }
+        ]
+      });
+    }
+
+    /* ---------------- SKRIN 2: PETA PERMAINAN ---------------- */
+    function renderMapScreen() {
+      const nodeCoords = [
+        { x: 26, y: 84 },
+        { x: 64, y: 74 },
+        { x: 42, y: 58 },
+        { x: 72, y: 44 },
+        { x: 34, y: 30 },
+        { x: 62, y: 15 }
+      ];
+
+      const nodesHTML = ANIMALS.map((animal, idx) => {
+        const stageNum = idx + 1;
+        const unlocked = stageNum <= state.unlockedStage;
+        const completed = state.completedStages.includes(stageNum);
+        const pos = nodeCoords[idx];
+
+        return `
+          <div style="left: ${pos.x}%; top: ${pos.y}%;" class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10">
+            ${completed ? `<div class="text-base -mb-1 animate-bounce">🚩</div>` : ''}
+            <button
+              onclick="openStageModal(${stageNum})"
+              class="w-16 h-16 sm:w-18 sm:h-18 rounded-full flex flex-col items-center justify-center border-4 transition transform hover:scale-105 active:scale-95 shadow-lg ${
+                unlocked
+                  ? 'bg-gradient-to-b from-amber-100 to-amber-300 border-white cursor-pointer'
+                  : 'bg-stone-200 border-stone-300 opacity-85 cursor-pointer'
+              }"
+            >
+              <span class="text-2xl sm:text-3xl">${unlocked ? animal.emoji : '🔒'}</span>
+              <span class="text-[10px] font-black text-amber-950 bg-white/85 px-1.5 rounded-full leading-tight">
+                Tahap ${stageNum}
+              </span>
+            </button>
+            <span class="mt-1 bg-white/95 text-emerald-900 font-extrabold text-[11px] px-2.5 py-0.5 rounded-full shadow-xs border border-emerald-200 whitespace-nowrap">
+              ${animal.stageName}
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="flex-1 flex flex-col animate-pop">
+          <div class="px-4 pt-3 pb-2 flex items-center justify-between">
+            <div>
+              <h2 class="font-game text-xl font-bold text-emerald-900">🗺️ Peta Pengembaraan</h2>
+              <p class="text-xs font-bold text-emerald-700">Selesaikan kuiz atau topeng untuk buka tahap!</p>
+            </div>
+            <button onclick="navigateTo('select')" class="btn-game btn-yellow px-3.5 py-2 text-xs font-extrabold">
+              🎨 Pilih Haiwan
+            </button>
+          </div>
+
+          <div class="relative flex-1 min-h-[450px] mx-3 mb-3 rounded-3xl overflow-hidden border-4 border-white shadow-inner bg-gradient-to-b from-[#a7e874] via-[#92dc5c] to-[#7ec84b]">
+            <svg viewBox="0 0 360 520" preserveAspectRatio="none" class="w-full h-full">
+              <path d="M0 445 Q110 425 200 460 T360 450 L360 520 L0 520 Z" fill="#63d2ff" />
+              <path d="M0 465 Q120 450 220 480 T360 470" fill="none" stroke="#bae6fd" stroke-width="4" stroke-linecap="round"/>
+              <path d="M0 110 Q95 95 110 155 Q120 205 0 215 Z" fill="#d9a05b" opacity="0.65"/>
+              <path
+                d="M 94 436 C 185 430, 230 395, 230 384 C 230 345, 151 330, 151 301 C 151 268, 259 258, 259 228 C 259 195, 122 185, 122 156 C 122 120, 223 110, 223 78"
+                fill="none"
+                stroke="#fff3bf"
+                stroke-width="26"
+                stroke-linecap="round"
+              />
+              <path
+                d="M 94 436 C 185 430, 230 395, 230 384 C 230 345, 151 330, 151 301 C 151 268, 259 258, 259 228 C 259 195, 122 185, 122 156 C 122 120, 223 110, 223 78"
+                fill="none"
+                stroke="#e09f3e"
+                stroke-width="4"
+                stroke-dasharray="10 10"
+                stroke-linecap="round"
+              />
+              <g transform="translate(36, 260)"><rect x="8" y="20" width="6" height="16" fill="#8c5830"/><circle cx="11" cy="14" r="14" fill="#4ea832"/></g>
+              <g transform="translate(295, 315)"><rect x="8" y="20" width="6" height="16" fill="#8c5830"/><circle cx="11" cy="14" r="14" fill="#4ea832"/></g>
+              <g transform="translate(290, 115)"><rect x="8" y="20" width="6" height="16" fill="#8c5830"/><circle cx="11" cy="14" r="14" fill="#4ea832"/></g>
+              <g transform="translate(45, 55)"><rect x="8" y="20" width="6" height="16" fill="#8c5830"/><circle cx="11" cy="14" r="14" fill="#4ea832"/></g>
+            </svg>
+
+            ${nodesHTML}
+          </div>
+        </div>
+      `;
+    }
+
+    function openStageModal(stageNum) {
+      const animal = ANIMALS[stageNum - 1];
+      const unlocked = stageNum <= state.unlockedStage;
+      if (!unlocked) {
+        SoundFX.wrong();
+        openModal({
+          icon: '🔒',
+          title: `Tahap ${stageNum}: ${animal.stageName}`,
+          body: `Tahap ini masih terkunci! Selesaikan <b>Tahap ${stageNum - 1}</b> melalui Kuiz Prinsip Kesatuan atau Studio Topeng untuk membukanya.`,
+          buttons: [{ label: 'Faham', style: 'btn-yellow' }]
+        });
+        return;
+      }
+
+      SoundFX.pop();
+      openModal({
+        icon: animal.emoji,
+        title: `Tahap ${stageNum}: ${animal.stageName}`,
+        body: `Selamat datang ke <b>${animal.stageName}</b>!<br><span class="text-xs text-emerald-700">${animal.hint}</span>`,
+        buttons: [
+          {
+            label: `🎨 Cipta Topeng ${animal.name}`,
+            style: 'btn-yellow',
+            onClick: () => selectAnimalForStudio(animal.id)
+          },
+          {
+            label: '📖 Mula Kuiz',
+            style: 'btn-purple',
+            onClick: () => startQuiz(stageNum)
+          }
+        ]
+      });
+    }
+
+    /* ---------------- SKRIN 3: PILIH HAIWAN ---------------- */
+    function renderSelectAnimalScreen() {
+      const cards = ANIMALS.map(a => {
+        const previewCfg = {
+          animalId: a.id,
+          baseColor: a.defaultBase,
+          accentColor: a.defaultAccent,
+          patternId: 'none',
+          patternColor: a.defaultPattern,
+          shapeId: 'asal',
+          decoScale: 1,
+          decorations: []
+        };
+
+        return `
+          <div class="game-card p-3 flex flex-col items-center text-center transition hover:-translate-y-1">
+            <div class="w-28 h-22 sm:w-32 sm:h-24 mb-1">
+              ${renderMaskSVG(previewCfg, `sel_${a.id}`)}
+            </div>
+            <div class="flex items-center gap-1 font-game font-bold text-base text-amber-950">
+              <span>${a.emoji}</span>
+              <span>${a.name}</span>
+            </div>
+            <p class="text-[11px] font-bold text-stone-500 mb-2.5">${a.tagline}</p>
+            <button onclick="selectAnimalForStudio('${a.id}')" class="btn-game btn-yellow w-full py-1.5 text-sm font-extrabold">
+              Pilih
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="flex-1 flex flex-col px-4 py-3 animate-pop">
+          <div class="text-center mb-3">
+            <div class="inline-block bg-gradient-to-r from-pink-400 to-rose-400 text-white font-game font-bold text-lg px-6 py-1 rounded-full border-2 border-white shadow-sm">
+              Pilih Haiwan
+            </div>
+            <p class="text-xs font-bold text-stone-600 mt-1.5">
+              Pilih haiwan untuk mula mencipta topeng kesatuan kamu!
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pb-4">
+            ${cards}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectAnimalForStudio(animalId) {
+      const animal = ANIMALS.find(a => a.id === animalId) || ANIMALS[0];
+      state.studio.animalId = animal.id;
+      state.studio.baseColor = animal.defaultBase;
+      state.studio.accentColor = animal.defaultAccent;
+      state.studio.patternColor = animal.defaultPattern;
+      state.studio.shapeId = 'asal';
+      state.studio.decorations = normalizeDecorationList(state.studio.decorations, state.studio.decoScale || 1.0);
+      if (state.studio.decorations.length === 0) {
+        state.studio.decorations = [
+          { uid: 'deco_' + Date.now() + '_1', id: 'bunga_raya', x: 150, y: 94, scale: 0.95 },
+          { uid: 'deco_' + Date.now() + '_2', id: 'daun_pakis', x: 82, y: 102, scale: 0.95 },
+          { uid: 'deco_' + Date.now() + '_3', id: 'daun_pakis', x: 218, y: 102, scale: 0.95 }
+        ];
+      }
+      selectedDecoUid = state.studio.decorations[0]?.uid || null;
+      navigateTo('studio');
+    }
+
+    /* ---------------- SKRIN 4: STUDIO CIPTA TOPENG ---------------- */
+    let activeStudioTab = 'hiasan';
+    let activeHiasanFilter = 'semua';
+    let selectedDecoUid = null;
+    let activeDragState = null;
+    let draggedCatalogDecoId = null;
+
+    function getSelectedStudioDeco() {
+      state.studio.decorations = normalizeDecorationList(state.studio.decorations, state.studio.decoScale || 1.0);
+      if (state.studio.decorations.length === 0) {
+        selectedDecoUid = null;
+        return null;
+      }
+      let found = state.studio.decorations.find(d => d.uid === selectedDecoUid);
+      if (!found) {
+        found = state.studio.decorations[state.studio.decorations.length - 1];
+        selectedDecoUid = found.uid;
+      }
+      return found;
+    }
+
+    function clientToMaskSvgCoords(clientX, clientY) {
+      const svg = document.getElementById('studioLiveSvg');
+      if (!svg) return { x: 150, y: 105 };
+      const rect = svg.getBoundingClientRect();
+      if (!rect.width || !rect.height) return { x: 150, y: 105 };
+      const x = Math.round(Math.max(24, Math.min(276, ((clientX - rect.left) / rect.width) * 300)));
+      const y = Math.round(Math.max(20, Math.min(210, ((clientY - rect.top) / rect.height) * 230)));
+      return { x, y };
+    }
+
+    function startMaskDecoDrag(ev, uid) {
+      if (ev.cancelable) ev.preventDefault();
+      ev.stopPropagation();
+
+      state.studio.decorations = normalizeDecorationList(state.studio.decorations, state.studio.decoScale || 1.0);
+      const target = state.studio.decorations.find(d => d.uid === uid);
+      if (!target) return;
+
+      const wasDifferent = selectedDecoUid !== uid;
+      selectedDecoUid = uid;
+
+      const pt = ev.touches && ev.touches[0] ? ev.touches[0] : ev;
+      const svgPt = clientToMaskSvgCoords(pt.clientX, pt.clientY);
+
+      activeDragState = {
+        uid,
+        offsetX: target.x - svgPt.x,
+        offsetY: target.y - svgPt.y,
+        moved: false
+      };
+
+      if (wasDifferent) {
+        renderApp();
+      }
+    }
+
+    function handleGlobalMaskDragMove(ev) {
+      if (!activeDragState) return;
+      if (ev.cancelable) ev.preventDefault();
+
+      const pt = ev.touches && ev.touches[0] ? ev.touches[0] : ev;
+      const svgPt = clientToMaskSvgCoords(pt.clientX, pt.clientY);
+      const newX = Math.round(Math.max(24, Math.min(276, svgPt.x + activeDragState.offsetX)));
+      const newY = Math.round(Math.max(20, Math.min(210, svgPt.y + activeDragState.offsetY)));
+
+      const target = state.studio.decorations.find(d => d.uid === activeDragState.uid);
+      if (!target) return;
+
+      target.x = newX;
+      target.y = newY;
+      activeDragState.moved = true;
+
+      const gEl = document.querySelector(`#studioLiveSvg g[data-deco-uid="${activeDragState.uid}"]`);
+      if (gEl) {
+        gEl.setAttribute('transform', `translate(${newX}, ${newY}) scale(${target.scale})`);
+        gEl.style.cursor = 'grabbing';
+      }
+    }
+
+    function handleGlobalMaskDragEnd() {
+      if (!activeDragState) return;
+      const didMove = activeDragState.moved;
+      activeDragState = null;
+      if (didMove) {
+        SoundFX.pop();
+        renderApp();
+      }
+    }
+
+    window.addEventListener('mousemove', handleGlobalMaskDragMove, { passive: false });
+    window.addEventListener('touchmove', handleGlobalMaskDragMove, { passive: false });
+    window.addEventListener('mouseup', handleGlobalMaskDragEnd);
+    window.addEventListener('touchend', handleGlobalMaskDragEnd);
+
+    function handleCatalogDragStart(ev, decoId) {
+      draggedCatalogDecoId = decoId;
+      if (ev.dataTransfer) {
+        ev.dataTransfer.setData('text/plain', decoId);
+        ev.dataTransfer.effectAllowed = 'copy';
+      }
+    }
+
+    function handleCanvasDragOver(ev) {
+      ev.preventDefault();
+      if (ev.dataTransfer) ev.dataTransfer.dropEffect = 'copy';
+    }
+
+    function handleCanvasDrop(ev) {
+      ev.preventDefault();
+      const decoId = (ev.dataTransfer && ev.dataTransfer.getData('text/plain')) || draggedCatalogDecoId;
+      draggedCatalogDecoId = null;
+      if (!decoId) return;
+      const pt = clientToMaskSvgCoords(ev.clientX, ev.clientY);
+      addStudioDecorationAt(decoId, pt.x, pt.y);
+    }
+
+    function renderStudioScreen() {
+      const animal = ANIMALS.find(a => a.id === state.studio.animalId) || ANIMALS[0];
+      const unityEval = evaluateMaskUnity(state.studio);
+      const selectedDeco = getSelectedStudioDeco();
+      const selectedMeta = selectedDeco ? DECORATIONS.find(d => d.id === selectedDeco.id) : null;
+
+      const selectedDecoToolbar = selectedDeco && selectedMeta ? `
+        <div class="w-full mt-1.5 bg-pink-50/95 border-2 border-pink-200 rounded-2xl px-2.5 py-2">
+          <div class="flex items-center justify-between gap-1.5 mb-1.5">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="text-base">${selectedMeta.icon}</span>
+              <span class="text-xs font-extrabold text-pink-950 truncate">${selectedMeta.name}</span>
+              <span id="selectedDecoScaleBadge" class="text-[10px] font-bold bg-white text-pink-700 px-2 py-0.5 rounded-full border border-pink-200">
+                Saiz ${Math.round(selectedDeco.scale * 100)}%
+              </span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                onclick="duplicateSelectedDecoMirror()"
+                title="Salin Simetri Kiri/Kanan"
+                class="bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 rounded-full px-2 py-0.5 text-[10px] font-extrabold"
+              >
+                👯 Simetri
+              </button>
+              <button
+                type="button"
+                onclick="removeSelectedDeco()"
+                title="Padam Hiasan Ini"
+                class="bg-white hover:bg-rose-50 text-rose-600 border border-rose-300 rounded-full px-2 py-0.5 text-[10px] font-extrabold"
+              >
+                🗑️ Padam
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="adjustSelectedDecoScale(-0.1)"
+              class="btn-game btn-cream px-2.5 py-1 text-[11px] font-extrabold shrink-0"
+            >
+              ➖ Kecil
+            </button>
+            <input
+              type="range"
+              min="0.40"
+              max="1.50"
+              step="0.05"
+              value="${selectedDeco.scale}"
+              oninput="setSelectedDecoScale(this.value)"
+              class="flex-1 accent-pink-500 cursor-pointer"
+            />
+            <button
+              type="button"
+              onclick="adjustSelectedDecoScale(0.1)"
+              class="btn-game btn-cream px-2.5 py-1 text-[11px] font-extrabold shrink-0"
+            >
+              ➕ Besar
+            </button>
+          </div>
+        </div>
+      ` : `
+        <div class="w-full mt-1.5 bg-amber-50/90 border border-amber-200 rounded-2xl px-3 py-1.5 text-center text-[11px] font-bold text-amber-900">
+          👆 Ketik atau seret hiasan dari panel bawah ke atas topeng, kemudian seret untuk alih &amp; kecilkan saiz!
+        </div>
+      `;
+
+      let tabContent = '';
+      if (activeStudioTab === 'warna') {
+        tabContent = `
+          <div class="space-y-2.5">
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-xs font-extrabold text-amber-900">🎨 Warna Asas Topeng:</span>
+                <span class="text-[11px] font-bold text-emerald-700">${unityEval.subjectsText}</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${COLOR_PALETTES.map(c => `
+                  <button
+                    onclick="setStudioColor('baseColor', '${c.hex}')"
+                    title="${c.name}"
+                    style="background-color: ${c.hex};"
+                    class="w-8 h-8 rounded-full border-3 transition transform ${state.studio.baseColor === c.hex ? 'border-amber-900 scale-110 ring-2 ring-amber-300' : 'border-white shadow-sm'}"
+                  ></button>
+                `).join('')}
+              </div>
+            </div>
+            <div>
+              <span class="block text-xs font-extrabold text-amber-900 mb-1">✨ Warna Aksen &amp; Corak:</span>
+              <div class="flex flex-wrap gap-2">
+                ${COLOR_PALETTES.map(c => `
+                  <button
+                    onclick="setStudioColor('accentColor', '${c.hex}')"
+                    title="${c.name}"
+                    style="background-color: ${c.hex};"
+                    class="w-7 h-7 rounded-full border-2 transition ${state.studio.accentColor === c.hex ? 'border-purple-900 scale-110 ring-2 ring-purple-300' : 'border-white shadow-sm'}"
+                  ></button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (activeStudioTab === 'corak') {
+        tabContent = `
+          <div class="grid grid-cols-3 gap-2">
+            ${PATTERNS.map(p => {
+              const unlocked = state.unlockedItems.includes(p.id);
+              const selected = state.studio.patternId === p.id;
+              return `
+                <button
+                  onclick="${unlocked ? `setStudioPattern('${p.id}')` : `navigateTo('shop')`}"
+                  class="p-2 rounded-2xl border-2 text-center transition ${
+                    selected
+                      ? 'bg-amber-100 border-amber-500 shadow-xs'
+                      : unlocked
+                        ? 'bg-white border-stone-200 hover:border-amber-300'
+                        : 'bg-stone-100 border-stone-200 opacity-75'
+                  }"
+                >
+                  <div class="text-xs font-extrabold text-stone-800">${unlocked ? p.name : '🔒 ' + p.name}</div>
+                  <div class="text-[10px] font-semibold text-stone-500 truncate">${unlocked ? p.desc : p.price + ' Syiling'}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (activeStudioTab === 'hiasan') {
+        const filtered = activeHiasanFilter === 'semua'
+          ? DECORATIONS
+          : DECORATIONS.filter(d => d.category === activeHiasanFilter);
+
+        tabContent = `
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1.5">
+              <div class="flex gap-1 overflow-x-auto pb-0.5">
+                ${[
+                  { id: 'semua', label: 'Semua' },
+                  { id: 'flora', label: '🌿 Flora' },
+                  { id: 'buatan', label: '👑 Buatan' },
+                  { id: 'aksesori', label: '🪶 Fauna' }
+                ].map(f => `
+                  <button
+                    onclick="setHiasanFilter('${f.id}')"
+                    class="px-2 py-0.5 rounded-full text-[10px] font-extrabold whitespace-nowrap border ${
+                      activeHiasanFilter === f.id
+                        ? 'bg-emerald-600 text-white border-emerald-700'
+                        : 'bg-white text-stone-600 border-stone-200'
+                    }"
+                  >${f.label}</button>
+                `).join('')}
+              </div>
+              <span class="text-[10px] font-extrabold text-stone-400 shrink-0">
+                ${state.studio.decorations.length}/6 Hiasan
+              </span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1.5 max-h-24 overflow-y-auto custom-scroll pr-1">
+              ${filtered.map(d => {
+                const unlocked = state.unlockedItems.includes(d.id);
+                const countOnMask = state.studio.decorations.filter(item => item.id === d.id).length;
+                return `
+                  <button
+                    ${unlocked ? `draggable="true" ondragstart="handleCatalogDragStart(event, '${d.id}')"` : ''}
+                    onclick="${unlocked ? `addStudioDecoration('${d.id}')` : `navigateTo('shop')`}"
+                    class="p-1.5 rounded-2xl border-2 flex flex-col items-center justify-center relative transition ${
+                      countOnMask > 0
+                        ? 'bg-pink-50 border-pink-400'
+                        : unlocked
+                          ? 'bg-white border-stone-200 hover:border-pink-300'
+                          : 'bg-stone-100 border-stone-200 opacity-75'
+                    }"
+                  >
+                    ${countOnMask > 0 ? `<span class="absolute top-1 right-1 bg-pink-500 text-white text-[8px] font-black w-4 h-4 rounded-full flex items-center justify-center">${countOnMask}</span>` : ''}
+                    <span class="text-lg leading-none">${unlocked ? d.icon : '🔒'}</span>
+                    <span class="text-[10px] font-extrabold text-stone-800 leading-tight mt-0.5 truncate w-full text-center">${d.name}</span>
+                    <span class="text-[8px] font-bold text-emerald-700">${d.subjectLabel}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else if (activeStudioTab === 'bentuk') {
+        tabContent = `
+          <div class="space-y-2">
+            <div class="grid grid-cols-4 gap-2">
+              ${MASK_SHAPES.map(s => `
+                <button
+                  onclick="setStudioShape('${s.id}')"
+                  class="p-2 rounded-2xl border-2 flex flex-col items-center ${
+                    state.studio.shapeId === s.id
+                      ? 'bg-cyan-100 border-cyan-500'
+                      : 'bg-white border-stone-200'
+                  }"
+                >
+                  <span class="text-lg">${s.icon}</span>
+                  <span class="text-[10px] font-extrabold text-stone-800 mt-0.5">${s.name}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div class="flex items-center justify-between bg-white px-3 py-1.5 rounded-2xl border border-stone-200">
+              <span class="text-xs font-extrabold text-stone-700">🔄 Kosongkan Semua Hiasan:</span>
+              <button onclick="resetStudioDecorations()" class="btn-game btn-cream px-3 py-1 text-[11px] font-extrabold text-rose-600">
+                Set Semula
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="flex-1 flex flex-col px-4 py-2 justify-between animate-pop">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-game text-lg font-bold text-amber-950">Topeng ${animal.name} ${animal.emoji}</h2>
+              <p class="text-[11px] font-bold text-stone-500">Seret hiasan pada topeng &amp; kecilkan/besarkan saiz</p>
+            </div>
+            <button onclick="navigateTo('select')" class="btn-game btn-cream px-3 py-1 text-xs font-extrabold">
+              Tukar Haiwan
+            </button>
+          </div>
+
+          <div
+            ondragover="handleCanvasDragOver(event)"
+            ondrop="handleCanvasDrop(event)"
+            class="game-card my-1.5 p-2.5 bg-gradient-to-b from-white to-amber-50/60 border-purple-200 relative flex flex-col items-center justify-center"
+          >
+            <div class="w-56 h-40 sm:w-60 sm:h-44 select-none">
+              ${renderMaskSVG(state.studio, 'studio_live')}
+            </div>
+
+            ${selectedDecoToolbar}
+
+            <div class="w-full mt-1.5 bg-stone-100 rounded-full p-1 border border-stone-200">
+              <div class="flex justify-between items-center px-2 text-[10px] font-extrabold mb-0.5">
+                <span class="text-emerald-800">Meter Kesatuan PSV: ${unityEval.score}%</span>
+                <span class="text-purple-700">${unityEval.subjectsText}</span>
+              </div>
+              <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden">
+                <div style="width: ${unityEval.score}%" class="h-full bg-gradient-to-r from-amber-400 via-emerald-400 to-teal-500 transition-all duration-300"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5 mb-1.5">
+            ${[
+              { id: 'hiasan', label: '🌸 Hiasan', activeBg: 'bg-pink-400 text-white border-pink-500' },
+              { id: 'warna', label: '🎨 Warna', activeBg: 'bg-amber-400 text-amber-950 border-amber-500' },
+              { id: 'corak', label: '💠 Corak', activeBg: 'bg-purple-400 text-white border-purple-500' },
+              { id: 'bentuk', label: '✨ Bentuk', activeBg: 'bg-cyan-400 text-cyan-950 border-cyan-500' }
+            ].map(t => `
+              <button
+                onclick="switchStudioTab('${t.id}')"
+                class="py-1.5 rounded-full text-xs font-extrabold border-2 transition ${
+                  activeStudioTab === t.id ? t.activeBg + ' shadow-xs' : 'bg-white text-stone-600 border-stone-200'
+                }"
+              >${t.label}</button>
+            `).join('')}
+          </div>
+
+          <div class="game-card p-2.5 mb-2 bg-white/95">
+            ${tabContent}
+          </div>
+
+          <button onclick="completeMaskDesign()" class="btn-game btn-green w-full py-2.5 text-base font-extrabold">
+            <span>Semak Kesatuan PSV</span>
+            <span>✨</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function switchStudioTab(tab) {
+      SoundFX.click();
+      activeStudioTab = tab;
+      renderApp();
+    }
+
+    function setHiasanFilter(filter) {
+      SoundFX.click();
+      activeHiasanFilter = filter;
+      renderApp();
+    }
+
+    function setStudioColor(key, hex) {
+      SoundFX.pop();
+      state.studio[key] = hex;
+      if (key === 'accentColor') state.studio.patternColor = hex;
+      renderApp();
+    }
+
+    function setStudioPattern(patternId) {
+      SoundFX.pop();
+      state.studio.patternId = patternId;
+      renderApp();
+    }
+
+    function addStudioDecoration(decoId) {
+      const defaults = getDefaultDecoCoords(decoId);
+      const existingCount = state.studio.decorations.filter(d => d.id === decoId).length;
+      const pt = defaults[existingCount % defaults.length];
+      const offsetJitter = existingCount >= defaults.length ? (existingCount * 12) % 30 : 0;
+      addStudioDecorationAt(decoId, pt.x + offsetJitter, pt.y);
+    }
+
+    function addStudioDecorationAt(decoId, x, y) {
+      state.studio.decorations = normalizeDecorationList(state.studio.decorations, state.studio.decoScale || 1.0);
+      if (state.studio.decorations.length >= 6) {
+        SoundFX.wrong();
+        showToast('Maksimum 6 hiasan supaya topeng kekal bersatu!', '🎨');
+        return;
+      }
+      SoundFX.pop();
+      const newUid = `deco_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+      state.studio.decorations.push({
+        uid: newUid,
+        id: decoId,
+        x: Math.round(Math.max(24, Math.min(276, x))),
+        y: Math.round(Math.max(20, Math.min(210, y))),
+        scale: 0.95
+      });
+      selectedDecoUid = newUid;
+      renderApp();
+    }
+
+    function setSelectedDecoScale(val) {
+      const target = getSelectedStudioDeco();
+      if (!target) return;
+      target.scale = Math.max(0.40, Math.min(1.50, parseFloat(val)));
+      const gEl = document.querySelector(`#studioLiveSvg g[data-deco-uid="${target.uid}"]`);
+      if (gEl) {
+        gEl.setAttribute('transform', `translate(${target.x}, ${target.y}) scale(${target.scale})`);
+      }
+      const badgeEl = document.getElementById('selectedDecoScaleBadge');
+      if (badgeEl) {
+        badgeEl.textContent = `Saiz ${Math.round(target.scale * 100)}%`;
+      }
+    }
+
+    function adjustSelectedDecoScale(delta) {
+      const target = getSelectedStudioDeco();
+      if (!target) return;
+      SoundFX.pop();
+      const nextScale = +(Math.max(0.40, Math.min(1.50, target.scale + delta))).toFixed(2);
+      target.scale = nextScale;
+      renderApp();
+    }
+
+    function duplicateSelectedDecoMirror() {
+      const target = getSelectedStudioDeco();
+      if (!target) return;
+      if (state.studio.decorations.length >= 6) {
+        SoundFX.wrong();
+        showToast('Maksimum 6 hiasan pada topeng!', '🎨');
+        return;
+      }
+      SoundFX.pop();
+      const mirrorX = Math.abs(target.x - 150) < 12 ? Math.min(265, target.x + 42) : (300 - target.x);
+      const newUid = `deco_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+      state.studio.decorations.push({
+        uid: newUid,
+        id: target.id,
+        x: Math.round(Math.max(24, Math.min(276, mirrorX))),
+        y: target.y,
+        scale: target.scale
+      });
+      selectedDecoUid = newUid;
+      showToast('Hiasan simetri berjaya ditambah!', '👯');
+      renderApp();
+    }
+
+    function removeSelectedDeco() {
+      const target = getSelectedStudioDeco();
+      if (!target) return;
+      SoundFX.click();
+      state.studio.decorations = state.studio.decorations.filter(d => d.uid !== target.uid);
+      selectedDecoUid = state.studio.decorations[state.studio.decorations.length - 1]?.uid || null;
+      renderApp();
+    }
+
+    function setStudioShape(shapeId) {
+      SoundFX.pop();
+      state.studio.shapeId = shapeId;
+      renderApp();
+    }
+
+    function resetStudioDecorations() {
+      SoundFX.click();
+      state.studio.decorations = [];
+      selectedDecoUid = null;
+      state.studio.patternId = 'none';
+      state.studio.shapeId = 'asal';
+      state.studio.decoScale = 1.0;
+      renderApp();
+    }
+
+    function completeMaskDesign() {
+      const evaluation = evaluateMaskUnity(state.studio);
+      if (!evaluation.hasSecondSubject) {
+        SoundFX.wrong();
+        openModal({
+          icon: '🌿',
+          title: 'Gabungkan Dua Subjek PSV!',
+          body: 'Mengikut DSKP PSV Tingkatan 1, sila tambah sekurang-kurangnya satu hiasan <b>Flora</b> (bunga/daun) atau <b>Objek Buatan Manusia</b> (mahkota/permata/riben) pada topeng haiwan kamu.',
+          buttons: [
+            {
+              label: '🌸 Tambah Hiasan Sekarang',
+              style: 'btn-pink',
+              onClick: () => {
+                activeStudioTab = 'hiasan';
+                renderApp();
+              }
+            }
+          ]
+        });
+        return;
+      }
+
+      SoundFX.win();
+      const animal = ANIMALS.find(a => a.id === state.studio.animalId) || ANIMALS[0];
+      const earnedCoins = evaluation.score >= 85 ? 150 : 100;
+      const earnedStars = evaluation.score >= 85 ? 3 : 2;
+
+      state.coins += earnedCoins;
+      state.stars += earnedStars;
+
+      const stageIdx = ANIMALS.findIndex(a => a.id === animal.id) + 1;
+      if (!state.completedStages.includes(stageIdx)) {
+        state.completedStages.push(stageIdx);
+      }
+      if (stageIdx === state.unlockedStage && state.unlockedStage < ANIMALS.length) {
+        state.unlockedStage += 1;
+      }
+
+      const newArt = {
+        id: 'mask-' + Date.now(),
+        title: `Topeng ${animal.name}`,
+        ...JSON.parse(JSON.stringify(state.studio)),
+        unityScore: evaluation.score,
+        subjects: evaluation.subjectsText,
+        date: new Date().toLocaleDateString('ms-MY')
+      };
+
+      state.gallery.unshift(newArt);
+      state.lastMaskResult = {
+        art: newArt,
+        evaluation,
+        earnedCoins,
+        earnedStars
+      };
+      saveState();
+      navigateTo('celebration');
+    }
+
+    /* ---------------- SKRIN 5: TAHNIAH! KARYA SELESAI ---------------- */
+    function renderCelebrationScreen() {
+      const res = state.lastMaskResult || {
+        art: state.gallery[0],
+        evaluation: evaluateMaskUnity(state.studio),
+        earnedCoins: 150,
+        earnedStars: 3
+      };
+
+      const confettiColors = ['#ffd43b', '#ff6b6b', '#4dabf7', '#69db7c', '#da77f2'];
+      const confettiHTML = Array.from({ length: 18 }).map((_, i) => {
+        const left = (i * 5.5) % 96;
+        const delay = (i * 0.14).toFixed(2);
+        const col = confettiColors[i % confettiColors.length];
+        return `<div class="confetti-piece" style="left:${left}%; top:-10px; background:${col}; animation-delay:${delay}s;"></div>`;
+      }).join('');
+
+      const bgmActive = !BGM.userMuted && BGM.volume > 0 && (BGM.isPlaying || (BGM.audio && !BGM.audio.paused));
+
+      return `
+        <div class="flex-1 flex flex-col items-center justify-between px-5 py-4 text-center relative overflow-hidden animate-pop">
+          ${confettiHTML}
+
+          <div class="w-full flex items-center justify-end gap-2 z-10">
+            <button id="celebBgmBtn" onclick="toggleBGM()" title="Muzik Latar ON/OFF" class="btn-game ${bgmActive ? 'btn-green' : 'btn-cream'} px-3 h-9 text-xs font-extrabold">
+              ${bgmActive ? '🎵 ON' : '🔇 OFF'}
+            </button>
+            <button onclick="openSettingsModal()" title="Tetapan &amp; Kelantangan" class="btn-game btn-cream w-9 h-9 text-base">
+              ⚙️
+            </button>
+          </div>
+
+          <div>
+            <h2 class="font-game text-3xl font-extrabold text-rose-500 drop-shadow-xs leading-tight">
+              Tahniah!<br>Karya Selesai!
+            </h2>
+            <div class="flex items-center justify-center gap-2 mt-2 text-4xl">
+              <span class="animate-bounce" style="animation-delay:0.05s">⭐</span>
+              <span class="text-5xl animate-bounce" style="animation-delay:0.15s">🌟</span>
+              <span class="animate-bounce" style="animation-delay:0.25s">⭐</span>
+            </div>
+          </div>
+
+          <div class="w-56 h-44 my-1 animate-float">
+            ${renderMaskSVG(res.art, 'celeb_mask')}
+          </div>
+
+          <div class="game-card w-full p-4 bg-white/95">
+            <div class="font-game text-lg font-bold text-emerald-800">
+              Meter Kesatuan: ${res.evaluation.score}% (${res.evaluation.score >= 85 ? 'Cemerlang!' : 'Baik!'})
+            </div>
+            <p class="text-xs font-bold text-stone-600 mt-1 leading-relaxed">
+              ${res.evaluation.feedback}
+            </p>
+            <div class="flex items-center justify-center gap-3 mt-3">
+              <span class="bg-amber-100 border border-amber-300 text-amber-900 font-extrabold text-xs px-3 py-1 rounded-full">
+                🪙 +${res.earnedCoins} Syiling
+              </span>
+              <span class="bg-yellow-100 border border-yellow-300 text-yellow-900 font-extrabold text-xs px-3 py-1 rounded-full">
+                ⭐ +${res.earnedStars} Bintang
+              </span>
+            </div>
+          </div>
+
+          <div class="w-full flex flex-col gap-2.5 mt-2">
+            <button onclick="downloadMaskPNG(state.lastMaskResult.art)" class="btn-game btn-green w-full py-3 text-base font-extrabold">
+              <span>📥</span>
+              <span>Simpan PNG</span>
+            </button>
+            <button onclick="navigateTo('gallery')" class="btn-game btn-yellow w-full py-3 text-base font-extrabold">
+              <span>▶️</span>
+              <span>Teruskan ke Galeri</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function downloadMaskPNG(artObj) {
+      try {
+        SoundFX.pop();
+        const svgMarkup = renderMaskSVG(artObj, 'export_png');
+        const fullSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="460" viewBox="0 0 300 230">
+          <rect width="300" height="230" rx="24" fill="#fffdf7"/>
+          ${svgMarkup.replace(/^<svg[^>]*>|<\/svg>$/g, '')}
+        </svg>`;
+
+        const blob = new Blob([fullSvg], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          canvas.width = 600;
+          canvas.height = 460;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          URL.revokeObjectURL(url);
+          const pngUrl = canvas.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.href = pngUrl;
+          a.download = `${(artObj.title || 'Topeng_MaskUnity').replace(/\s+/g, '_')}.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('Gambar topeng PNG berjaya dimuat turun!', '📥');
+        };
+        img.src = url;
+      } catch (e) {
+        showToast('Karya telah disimpan di dalam Galeri!', '🖼️');
+      }
+    }
+
+    /* ---------------- SKRIN 6: KUIZ PRINSIP KESATUAN (20 SOALAN) ---------------- */
+    function startQuiz(stageContext = null) {
+      state.quiz = {
+        currentIndex: 0,
+        score: 0,
+        selectedOption: null,
+        isAnswered: false,
+        stageContext
+      };
+      navigateTo('quiz');
+    }
+
+    function renderQuizScreen() {
+      const qIdx = state.quiz.currentIndex;
+      const q = QUIZ_QUESTIONS[qIdx];
+      const progressPct = ((qIdx + 1) / QUIZ_QUESTIONS.length) * 100;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      const optionsHTML = q.options.map((optText, idx) => {
+        let btnStyle = 'bg-white border-stone-200 text-stone-800 hover:border-purple-300';
+        let badgeStyle = 'bg-purple-100 text-purple-800';
+        let statusIcon = '';
+
+        if (state.quiz.isAnswered) {
+          if (idx === q.answer) {
+            btnStyle = 'bg-emerald-100 border-emerald-500 text-emerald-950 shadow-xs';
+            badgeStyle = 'bg-emerald-500 text-white';
+            statusIcon = '✅';
+          } else if (idx === state.quiz.selectedOption) {
+            btnStyle = 'bg-rose-100 border-rose-400 text-rose-950';
+            badgeStyle = 'bg-rose-500 text-white';
+            statusIcon = '❌';
+          } else {
+            btnStyle = 'bg-stone-50 border-stone-200 text-stone-400 opacity-75';
+          }
+        }
+
+        return `
+          <button
+            onclick="submitQuizAnswer(${idx})"
+            ${state.quiz.isAnswered ? 'disabled' : ''}
+            class="w-full p-3 rounded-2xl border-2 text-left flex items-start gap-2.5 transition ${btnStyle}"
+          >
+            <span class="w-7 h-7 rounded-full font-game font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 ${badgeStyle}">
+              ${letters[idx]}
+            </span>
+            <span class="text-xs sm:text-sm font-bold leading-snug flex-1">${optText}</span>
+            ${statusIcon ? `<span class="text-base shrink-0">${statusIcon}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="flex-1 flex flex-col px-4 py-3 justify-between animate-pop">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-game font-bold text-base text-purple-900">Kuiz: Prinsip Kesatuan</span>
+              <span class="bg-amber-100 border border-amber-300 text-amber-900 font-extrabold text-xs px-2.5 py-0.5 rounded-full">
+                Markah: ${state.quiz.score}/100
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between text-xs font-extrabold text-stone-600 mb-1">
+              <span>Soalan ${qIdx + 1} / ${QUIZ_QUESTIONS.length}</span>
+              <span class="text-teal-700">${q.topic} (${q.level})</span>
+            </div>
+
+            <div class="w-full h-3 bg-stone-200 rounded-full overflow-hidden border border-white">
+              <div style="width: ${progressPct}%" class="h-full bg-gradient-to-r from-amber-400 to-emerald-500 transition-all duration-300"></div>
+            </div>
+          </div>
+
+          <div class="game-card p-3.5 my-2.5 bg-white">
+            <div class="flex items-start gap-2.5 mb-2">
+              <div class="w-12 h-12 rounded-2xl bg-amber-100 border-2 border-amber-300 flex items-center justify-center text-2xl shrink-0">
+                🦊
+              </div>
+              <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-2.5 flex-1">
+                <p class="text-xs sm:text-sm font-extrabold text-stone-800 leading-snug">
+                  ${q.question}
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-stone-50 rounded-2xl border border-stone-200 p-1.5">
+              ${renderQuizVisual(q.visualType)}
+            </div>
+          </div>
+
+          <div class="space-y-2 mb-2.5">
+            ${optionsHTML}
+          </div>
+
+          ${state.quiz.isAnswered ? `
+            <div class="p-3 rounded-2xl mb-2.5 border-2 animate-pop ${
+              state.quiz.selectedOption === q.answer
+                ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                : 'bg-amber-50 border-amber-300 text-amber-950'
+            }">
+              <div class="font-extrabold text-xs mb-0.5">
+                ${state.quiz.selectedOption === q.answer ? '🎉 Jawapan Tepat! (+5 Markah)' : '💡 Penjelasan PSV:'}
+              </div>
+              <p class="text-xs font-semibold leading-relaxed">${q.explanation}</p>
+            </div>
+
+            <button onclick="nextQuizQuestion()" class="btn-game btn-green w-full py-3 text-base font-extrabold">
+              <span>${qIdx + 1 < QUIZ_QUESTIONS.length ? 'Seterusnya' : 'Lihat Keputusan'}</span>
+              <span>▶️</span>
+            </button>
+          ` : `
+            <div class="text-center text-xs font-bold text-stone-400 py-2">
+              Pilih satu jawapan (A, B, C atau D) untuk meneruskan
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function submitQuizAnswer(optionIdx) {
+      if (state.quiz.isAnswered) return;
+      const q = QUIZ_QUESTIONS[state.quiz.currentIndex];
+      state.quiz.selectedOption = optionIdx;
+      state.quiz.isAnswered = true;
+
+      if (optionIdx === q.answer) {
+        SoundFX.correct();
+        state.quiz.score += 5;
+      } else {
+        SoundFX.wrong();
+      }
+      renderApp();
+    }
+
+    function nextQuizQuestion() {
+      SoundFX.click();
+      if (state.quiz.currentIndex + 1 < QUIZ_QUESTIONS.length) {
+        state.quiz.currentIndex += 1;
+        state.quiz.selectedOption = null;
+        state.quiz.isAnswered = false;
+        renderApp();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      SoundFX.win();
+      const score = state.quiz.score;
+      const starsEarned = score >= 80 ? 3 : score >= 50 ? 2 : 1;
+      const coinsEarned = Math.max(30, score * 2);
+
+      state.stars += starsEarned;
+      state.coins += coinsEarned;
+      state.quizCompletedCount += 1;
+      if (score > state.quizBestScore) state.quizBestScore = score;
+
+      if (score >= 50) {
+        const targetStage = state.quiz.stageContext || state.unlockedStage;
+        if (!state.completedStages.includes(targetStage)) {
+          state.completedStages.push(targetStage);
+        }
+        if (state.unlockedStage < ANIMALS.length) {
+          state.unlockedStage += 1;
+        }
+      }
+
+      saveState();
+      navigateTo('quizResult');
+    }
+
+    /* ---------------- SKRIN 7: PAPARAN KEPUTUSAN KUIZ ---------------- */
+    function renderQuizResultScreen() {
+      const score = state.quiz.score;
+      const pct = score;
+      let rating = 'Perlu Berusaha';
+      let badgeColor = 'bg-amber-100 text-amber-900 border-amber-300';
+      let starsCount = 1;
+      let encouragement = 'Teruskan mengulang kaji nota Panduan PSV dan cuba lagi untuk menguasai Prinsip Kesatuan!';
+
+      if (score >= 80) {
+        rating = 'Cemerlang';
+        badgeColor = 'bg-emerald-100 text-emerald-900 border-emerald-400';
+        starsCount = 3;
+        encouragement = 'Tahniah! Kamu menguasai konsep Prinsip Kesatuan KSSM Tingkatan 1 dengan amat cemerlang!';
+      } else if (score >= 50) {
+        rating = 'Baik';
+        badgeColor = 'bg-cyan-100 text-cyan-900 border-cyan-400';
+        starsCount = 2;
+        encouragement = 'Bagus! Pemahaman kamu tentang Prinsip Kesatuan berada pada tahap yang baik.';
+      }
+
+      const starsVisual = [1, 2, 3].map(n =>
+        n <= starsCount
+          ? `<span class="text-5xl animate-bounce" style="animation-delay:${n * 0.1}s">⭐</span>`
+          : `<span class="text-5xl opacity-25 grayscale">⭐</span>`
+      ).join('');
+
+      const bgmActive = !BGM.userMuted && BGM.volume > 0 && (BGM.isPlaying || (BGM.audio && !BGM.audio.paused));
+
+      return `
+        <div class="flex-1 flex flex-col items-center justify-between px-5 py-4 text-center animate-pop">
+          <div class="w-full flex items-center justify-end gap-2">
+            <button id="resultBgmBtn" onclick="toggleBGM()" title="Muzik Latar ON/OFF" class="btn-game ${bgmActive ? 'btn-green' : 'btn-cream'} px-3 h-9 text-xs font-extrabold">
+              ${bgmActive ? '🎵 ON' : '🔇 OFF'}
+            </button>
+            <button onclick="openSettingsModal()" title="Tetapan &amp; Kelantangan" class="btn-game btn-cream w-9 h-9 text-base">
+              ⚙️
+            </button>
+          </div>
+
+          <div>
+            <div class="inline-block bg-purple-100 text-purple-800 font-extrabold text-xs px-4 py-1 rounded-full border border-purple-200 mb-2">
+              Keputusan Kuiz Prinsip Kesatuan
+            </div>
+            <h2 class="font-game text-3xl font-extrabold text-amber-950">
+              ${score >= 80 ? 'Syabas & Tahniah!' : score >= 50 ? 'Usaha yang Baik!' : 'Jangan Putus Asa!'}
+            </h2>
+          </div>
+
+          <div class="flex items-center justify-center gap-3 my-2">
+            ${starsVisual}
+          </div>
+
+          <div class="game-card w-full p-5 bg-white">
+            <div class="text-xs font-extrabold text-stone-500 uppercase tracking-wider">Jumlah Markah</div>
+            <div class="font-game text-5xl font-extrabold text-emerald-600 my-1">
+              ${score} <span class="text-2xl text-stone-400">/ 100</span>
+            </div>
+
+            <div class="flex items-center justify-center gap-2 my-3">
+              <span class="bg-stone-100 border border-stone-200 text-stone-800 font-extrabold text-sm px-3.5 py-1 rounded-full">
+                Pencapaian: ${pct}%
+              </span>
+              <span class="border-2 font-game font-bold text-sm px-4 py-1 rounded-full ${badgeColor}">
+                ${rating}
+              </span>
+            </div>
+
+            <p class="text-xs font-bold text-stone-600 leading-relaxed">
+              ${encouragement}
+            </p>
+
+            <div class="mt-3 pt-3 border-t border-stone-100 flex justify-center gap-3 text-xs font-extrabold">
+              <span class="text-amber-700">🪙 +${Math.max(30, score * 2)} Syiling</span>
+              <span class="text-yellow-700">⭐ +${starsCount} Bintang</span>
+            </div>
+          </div>
+
+          <div class="w-full grid grid-cols-2 gap-3 mt-3">
+            <button onclick="startQuiz()" class="btn-game btn-purple py-3.5 text-base font-extrabold">
+              <span>🔄</span>
+              <span>Cuba Lagi</span>
+            </button>
+            <button onclick="navigateTo('map')" class="btn-game btn-green py-3.5 text-base font-extrabold">
+              <span>▶️</span>
+              <span>Teruskan</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---------------- SKRIN 8: GALERI KARYA TOPENG ---------------- */
+    function renderGalleryScreen() {
+      const itemsHTML = state.gallery.length === 0
+        ? `<div class="game-card p-6 text-center my-6">
+            <div class="text-4xl mb-2">🎨</div>
+            <p class="font-bold text-stone-600 text-sm mb-3">Belum ada topeng dalam galeri kamu.</p>
+            <button onclick="navigateTo('select')" class="btn-game btn-yellow px-5 py-2.5 text-sm font-extrabold">
+              Cipta Topeng Pertama
+            </button>
+          </div>`
+        : state.gallery.map((item, idx) => `
+          <div class="game-card p-3 flex flex-col justify-between bg-white">
+            <div class="w-full h-32 bg-amber-50/60 rounded-2xl p-2 mb-2">
+              ${renderMaskSVG(item, `gal_${idx}`)}
+            </div>
+            <div>
+              <div class="flex items-center justify-between">
+                <h3 class="font-game font-bold text-sm text-amber-950 truncate">${item.title}</h3>
+                <span class="bg-emerald-100 text-emerald-800 font-extrabold text-[10px] px-2 py-0.5 rounded-full">
+                  ${item.unityScore}%
+                </span>
+              </div>
+              <p class="text-[10px] font-bold text-purple-700 mt-0.5 truncate">${item.subjects}</p>
+              <p class="text-[10px] text-stone-400 font-semibold">${item.date}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 mt-2.5">
+              <button onclick="loadGalleryToStudio(${idx})" class="btn-game btn-cream py-1.5 text-[11px] font-extrabold">
+                ✏️ Edit
+              </button>
+              <button onclick="downloadMaskPNG(state.gallery[${idx}])" class="btn-game btn-green py-1.5 text-[11px] font-extrabold">
+                📥 PNG
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+      return `
+        <div class="flex-1 flex flex-col px-4 py-3 animate-pop">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="font-game text-xl font-bold text-amber-950">🖼️ Galeri Karya PSV</h2>
+              <p class="text-xs font-bold text-stone-500">Koleksi topeng haiwan hasil rekaan kamu (${state.gallery.length})</p>
+            </div>
+            <button onclick="navigateTo('select')" class="btn-game btn-pink px-3.5 py-2 text-xs font-extrabold">
+              + Cipta Baru
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pb-4">
+            ${itemsHTML}
+          </div>
+        </div>
+      `;
+    }
+
+    function loadGalleryToStudio(idx) {
+      const item = state.gallery[idx];
+      if (!item) return;
+      const normDecos = normalizeDecorationList(item.decorations, item.decoScale || 1.0);
+      state.studio = {
+        animalId: item.animalId,
+        baseColor: item.baseColor,
+        accentColor: item.accentColor,
+        patternId: item.patternId,
+        patternColor: item.patternColor,
+        shapeId: item.shapeId || 'asal',
+        decoScale: item.decoScale || 1.0,
+        decorations: JSON.parse(JSON.stringify(normDecos))
+      };
+      selectedDecoUid = state.studio.decorations[0]?.uid || null;
+      navigateTo('studio');
+    }
+
+    /* ---------------- SKRIN 9: KEDAI HIASAN & CORAK ---------------- */
+    function renderShopScreen() {
+      const shopItems = [
+        ...DECORATIONS.filter(d => d.price > 0).map(d => ({
+          id: d.id,
+          name: d.name,
+          type: `Hiasan (${d.subjectLabel})`,
+          price: d.price,
+          icon: d.icon
+        })),
+        ...PATTERNS.filter(p => p.price > 0).map(p => ({
+          id: p.id,
+          name: p.name,
+          type: `Corak (${p.desc})`,
+          price: p.price,
+          icon: '💠'
+        }))
+      ];
+
+      return `
+        <div class="flex-1 flex flex-col px-4 py-3 animate-pop">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="font-game text-xl font-bold text-pink-700">🏪 Kedai Kraf &amp; Hiasan</h2>
+              <p class="text-xs font-bold text-stone-500">Gunakan syiling ganjaran untuk buka hiasan eksklusif!</p>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pb-4">
+            ${shopItems.map(item => {
+              const owned = state.unlockedItems.includes(item.id);
+              return `
+                <div class="game-card p-3 flex items-center justify-between bg-white">
+                  <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-pink-50 border-2 border-pink-200 flex items-center justify-center text-2xl">
+                      ${item.icon}
+                    </div>
+                    <div>
+                      <h3 class="font-game font-bold text-base text-stone-800">${item.name}</h3>
+                      <p class="text-xs font-bold text-emerald-700">${item.type}</p>
+                    </div>
+                  </div>
+                  ${owned
+                    ? `<span class="bg-emerald-100 text-emerald-800 font-extrabold text-xs px-3 py-1.5 rounded-full border border-emerald-300">Dimiliki ✓</span>`
+                    : `<button onclick="buyShopItem('${item.id}', ${item.price}, '${item.name}')" class="btn-game btn-yellow px-4 py-2 text-xs font-extrabold">
+                        🪙 ${item.price}
+                      </button>`
+                  }
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function buyShopItem(itemId, price, itemName) {
+      if (state.coins < price) {
+        SoundFX.wrong();
+        openModal({
+          icon: '🪙',
+          title: 'Syiling Tidak Mencukupi',
+          body: `Kamu memerlukan <b>${price} Syiling</b> untuk membuka <b>${itemName}</b>. Jawab kuiz atau cipta topeng untuk kumpul lebih banyak syiling!`,
+          buttons: [{ label: 'Baiklah', style: 'btn-yellow' }]
+        });
+        return;
+      }
+      SoundFX.win();
+      state.coins -= price;
+      state.unlockedItems.push(itemId);
+      saveState();
+      showToast(`${itemName} berjaya dibuka!`, '🎉');
+      renderApp();
+    }
+
+    /* ---------------- SKRIN 10: PROFIL PEMAIN & PENCAPAIAN ---------------- */
+    function renderProfileScreen() {
+      const avatarCfg = {
+        animalId: state.player.avatarAnimal || 'singa',
+        baseColor: '#FFD43B',
+        accentColor: '#FF922B',
+        patternId: 'none',
+        patternColor: '#F76707',
+        shapeId: 'asal',
+        decoScale: 1,
+        decorations: ['mahkota']
+      };
+
+      const achievements = [
+        {
+          title: 'Pereka Topeng Pertama',
+          desc: 'Hasilkan sekurang-kurangnya 1 karya topeng',
+          done: state.gallery.length >= 1,
+          icon: '🎨'
+        },
+        {
+          title: 'Pakar Kesatuan PSV',
+          desc: 'Capai 80% atau lebih dalam Kuiz Prinsip Kesatuan',
+          done: state.quizBestScore >= 80,
+          icon: '🏆'
+        },
+        {
+          title: 'Pengembara Taman',
+          desc: 'Buka sekurang-kurangnya 3 tahap di Peta Permainan',
+          done: state.unlockedStage >= 3,
+          icon: '🗺️'
+        }
+      ];
+
+      const savedBadge = state.player.lastSaved
+        ? `<span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 border border-emerald-300 font-extrabold text-[11px] px-3 py-0.5 rounded-full">✅ Disimpan: ${state.player.lastSaved}</span>`
+        : `<span class="inline-flex items-center gap-1 bg-amber-100 text-amber-800 border border-amber-300 font-extrabold text-[11px] px-3 py-0.5 rounded-full">💾 Sedia untuk disimpan</span>`;
+
+      return `
+        <div class="flex-1 flex flex-col px-4 py-3 space-y-3 animate-pop">
+          <div class="game-card p-4 bg-gradient-to-b from-cyan-50 to-white">
+            <div class="flex flex-col items-center text-center mb-3">
+              <div class="w-24 h-20 mb-1">
+                ${renderMaskSVG(avatarCfg, 'prof_avatar')}
+              </div>
+              <h2 class="font-game text-xl font-bold text-teal-950">${state.player.name}</h2>
+              <div class="flex flex-wrap items-center justify-center gap-1.5 mt-1">
+                <span class="bg-lime-500 text-white font-extrabold text-xs px-3 py-0.5 rounded-full shadow-xs">
+                  Kelas: ${state.player.className}
+                </span>
+                <span class="bg-purple-100 text-purple-800 border border-purple-200 font-extrabold text-xs px-3 py-0.5 rounded-full">
+                  Tahap ${state.unlockedStage}/${ANIMALS.length}
+                </span>
+              </div>
+              <div class="mt-1.5">${savedBadge}</div>
+            </div>
+
+            <div class="space-y-2.5 text-left bg-white/90 p-3 rounded-2xl border-2 border-cyan-100">
+              <div>
+                <label for="inpPlayerName" class="block text-xs font-extrabold text-teal-950 mb-1">
+                  ✏️ Nama Murid:
+                </label>
+                <input
+                  id="inpPlayerName"
+                  type="text"
+                  maxlength="40"
+                  placeholder="Masukkan nama penuh kamu..."
+                  value="${state.player.name}"
+                  class="w-full px-3.5 py-2 rounded-xl border-2 border-stone-200 focus:border-emerald-500 focus:outline-none text-sm font-bold text-stone-800 bg-white"
+                />
+              </div>
+
+              <div>
+                <label for="inpPlayerClass" class="block text-xs font-extrabold text-teal-950 mb-1">
+                  🏫 Kelas (Tingkatan 1):
+                </label>
+                <input
+                  id="inpPlayerClass"
+                  type="text"
+                  maxlength="25"
+                  placeholder="Contoh: 1 Bestari / 1 Cekal"
+                  value="${state.player.className}"
+                  class="w-full px-3.5 py-2 rounded-xl border-2 border-stone-200 focus:border-emerald-500 focus:outline-none text-sm font-bold text-stone-800 bg-white"
+                />
+              </div>
+
+              <div>
+                <span class="block text-xs font-extrabold text-teal-950 mb-1">
+                  🐾 Pilih Avatar Topeng:
+                </span>
+                <div class="grid grid-cols-6 gap-1.5">
+                  ${ANIMALS.map(a => `
+                    <button
+                      type="button"
+                      onclick="selectProfileAvatar('${a.id}')"
+                      title="${a.name}"
+                      class="py-1.5 rounded-xl border-2 text-lg flex items-center justify-center transition ${
+                        state.player.avatarAnimal === a.id
+                          ? 'bg-amber-100 border-amber-500 scale-105 shadow-xs'
+                          : 'bg-stone-50 border-stone-200 hover:border-amber-300'
+                      }"
+                    >
+                      ${a.emoji}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="saveProfileAndProgress()"
+                class="btn-game btn-green w-full py-3 text-sm sm:text-base font-extrabold mt-1"
+              >
+                <span>💾</span>
+                <span>Simpan Nama &amp; Kemajuan</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5 text-center">
+            <div class="game-card p-2 bg-amber-50/70">
+              <div class="text-lg">🪙</div>
+              <div class="font-game font-bold text-base text-amber-900">${state.coins}</div>
+              <div class="text-[10px] font-extrabold text-amber-700">Syiling</div>
+            </div>
+            <div class="game-card p-2 bg-yellow-50/70">
+              <div class="text-lg">⭐</div>
+              <div class="font-game font-bold text-base text-yellow-900">${state.stars}</div>
+              <div class="text-[10px] font-extrabold text-yellow-700">Bintang</div>
+            </div>
+            <div class="game-card p-2 bg-purple-50/70">
+              <div class="text-lg">🏅</div>
+              <div class="font-game font-bold text-base text-purple-900">${state.quizBestScore}%</div>
+              <div class="text-[10px] font-extrabold text-purple-700">Kuiz</div>
+            </div>
+            <div class="game-card p-2 bg-pink-50/70">
+              <div class="text-lg">🖼️</div>
+              <div class="font-game font-bold text-base text-pink-900">${state.gallery.length}</div>
+              <div class="text-[10px] font-extrabold text-pink-700">Karya</div>
+            </div>
+          </div>
+
+          <div class="game-card p-3.5 bg-white">
+            <h3 class="font-game font-bold text-base text-stone-800 mb-2">🌟 Pencapaian Murid</h3>
+            <div class="space-y-2">
+              ${achievements.map(ac => `
+                <div class="flex items-center justify-between p-2 rounded-2xl border ${ac.done ? 'bg-emerald-50 border-emerald-200' : 'bg-stone-50 border-stone-200 opacity-70'}">
+                  <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">${ac.icon}</span>
+                    <div>
+                      <div class="text-xs font-extrabold text-stone-800">${ac.title}</div>
+                      <div class="text-[10px] font-semibold text-stone-500">${ac.desc}</div>
+                    </div>
+                  </div>
+                  <span class="text-xs font-extrabold ${ac.done ? 'text-emerald-700' : 'text-stone-400'}">
+                    ${ac.done ? 'Selesai ✓' : 'Belum'}
+                  </span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectProfileAvatar(animalId) {
+      SoundFX.pop();
+      const nameInput = document.getElementById('inpPlayerName');
+      const classInput = document.getElementById('inpPlayerClass');
+      if (nameInput && nameInput.value.trim()) state.player.name = nameInput.value.trim();
+      if (classInput && classInput.value.trim()) state.player.className = classInput.value.trim();
+      state.player.avatarAnimal = animalId;
+      renderApp();
+    }
+
+    function saveProfileAndProgress() {
+      const nameInput = document.getElementById('inpPlayerName');
+      const classInput = document.getElementById('inpPlayerClass');
+      const cleanName = nameInput ? nameInput.value.trim() : '';
+      const cleanClass = classInput ? classInput.value.trim() : '';
+
+      if (!cleanName || !cleanClass) {
+        SoundFX.wrong();
+        openModal({
+          icon: '✏️',
+          title: 'Lengkapkan Maklumat',
+          body: 'Sila isi kedua-dua ruangan <b>Nama Murid</b> dan <b>Kelas</b> sebelum menyimpan kemajuan kamu.',
+          buttons: [{ label: 'Baiklah', style: 'btn-yellow' }]
+        });
+        return;
+      }
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' });
+      const dateStr = now.toLocaleDateString('ms-MY');
+
+      state.player.name = cleanName;
+      state.player.className = cleanClass;
+      state.player.lastSaved = `${dateStr}, ${timeStr}`;
+
+      saveState();
+      SoundFX.win();
+      showToast('Nama, kelas & kemajuan berjaya disimpan!', '💾');
+      renderApp();
+    }
+
+    /* ---------------- SKRIN 11: PANDUAN PSV & CARA BERMAIN ---------------- */
+    function renderGuideScreen() {
+      return `
+        <div class="flex-1 flex flex-col px-4 py-3 space-y-3 animate-pop">
+          <div class="text-center">
+            <div class="inline-block bg-cyan-500 text-white font-game font-bold text-base px-5 py-1 rounded-full shadow-xs">
+              💡 Panduan PSV Tingkatan 1
+            </div>
+            <h2 class="font-game text-xl font-bold text-teal-950 mt-1">Tajuk: Prinsip Kesatuan</h2>
+          </div>
+
+          <div class="game-card p-4 bg-white space-y-2.5 text-xs leading-relaxed">
+            <div class="p-2.5 rounded-2xl bg-amber-50 border border-amber-200">
+              <h3 class="font-game font-bold text-sm text-amber-900 mb-0.5">1. Apa itu Prinsip Kesatuan?</h3>
+              <p class="font-semibold text-stone-700">
+                Kesatuan wujud apabila semua unsur seni (garisan, rupa, bentuk, warna dan jalinan) digabungkan secara <b>harmoni, seimbang dan saling melengkapi</b> sehingga menghasilkan gubahan yang lengkap.
+              </p>
+            </div>
+
+            <div class="p-2.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <h3 class="font-game font-bold text-sm text-emerald-900 mb-0.5">2. Gabungan Dua Subjek (Aktiviti Topeng)</h3>
+              <p class="font-semibold text-stone-700">
+                Dalam Studio Cipta Topeng, gabungkan <b>Subjek 1 (Fauna - Muka Haiwan)</b> dengan <b>Subjek 2 (Flora seperti Bunga Raya/Daun atau Objek Buatan Manusia seperti Mahkota/Songket)</b> menggunakan warna harmoni dan susunan simetri!
+              </p>
+            </div>
+
+            <div class="p-2.5 rounded-2xl bg-purple-50 border border-purple-200">
+              <h3 class="font-game font-bold text-sm text-purple-900 mb-0.5">3. Cara Bermain Mask Unity</h3>
+              <ul class="list-disc pl-4 space-y-1 font-semibold text-stone-700">
+                <li><b>Peta Permainan:</b> Terokai 6 taman haiwan dan buka tahap baharu.</li>
+                <li><b>Studio Topeng:</b> Pilih haiwan, warna, corak &amp; hiasan lalu seret atau kecilkan saiznya.</li>
+                <li><b>Kuiz 20 Soalan:</b> Jawab 20 soalan objektif DSKP (5 markah setiap satu = 100 markah).</li>
+                <li><b>Kedai &amp; Galeri:</b> Kumpul bintang &amp; syiling untuk membuka hiasan baharu!</li>
+              </ul>
+            </div>
+          </div>
+
+          <button onclick="navigateTo('select')" class="btn-game btn-yellow w-full py-3 text-base font-extrabold">
+            <span>🎨</span>
+            <span>Mula Cipta Topeng Sekarang!</span>
+          </button>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 10. PENGURUS PAPARAN UTAMA (RENDER APP)
+     *************************************************************************/
+    function renderApp() {
+      const container = document.getElementById('screenContainer');
+      const topBar = document.getElementById('topBar');
+      const bottomNav = document.getElementById('bottomNav');
+      if (!container) return;
+
+      const isHome = state.screen === 'home';
+      const isFullModalScreen = state.screen === 'celebration' || state.screen === 'quizResult';
+
+      if (topBar) {
+        topBar.classList.toggle('hidden', isHome || isFullModalScreen);
+      }
+      if (bottomNav) {
+        bottomNav.classList.toggle('hidden', isHome || isFullModalScreen);
+      }
+      container.classList.toggle('overflow-hidden', isHome);
+      container.classList.toggle('overflow-y-auto', !isHome);
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const navKey = btn.getAttribute('data-nav');
+        const isActive =
+          (navKey === 'map' && state.screen === 'map') ||
+          (navKey === 'studio' && (state.screen === 'select' || state.screen === 'studio')) ||
+          (navKey === 'gallery' && state.screen === 'gallery') ||
+          (navKey === 'shop' && state.screen === 'shop') ||
+          (navKey === 'profile' && state.screen === 'profile');
+
+        btn.classList.toggle('bg-emerald-100', isActive);
+        btn.classList.toggle('text-emerald-900', isActive);
+        btn.classList.toggle('text-stone-500', !isActive);
+      });
+
+      switch (state.screen) {
+        case 'home':
+          container.innerHTML = renderHomeScreen();
+          break;
+        case 'map':
+          container.innerHTML = renderMapScreen();
+          break;
+        case 'select':
+          container.innerHTML = renderSelectAnimalScreen();
+          break;
+        case 'studio':
+          container.innerHTML = renderStudioScreen();
+          break;
+        case 'celebration':
+          container.innerHTML = renderCelebrationScreen();
+          break;
+        case 'quiz':
+          container.innerHTML = renderQuizScreen();
+          break;
+        case 'quizResult':
+          container.innerHTML = renderQuizResultScreen();
+          break;
+        case 'gallery':
+          container.innerHTML = renderGalleryScreen();
+          break;
+        case 'shop':
+          container.innerHTML = renderShopScreen();
+          break;
+        case 'profile':
+          container.innerHTML = renderProfileScreen();
+          break;
+        case 'guide':
+          container.innerHTML = renderGuideScreen();
+          break;
+        default:
+          state.screen = 'home';
+          container.innerHTML = renderHomeScreen();
+      }
+
+      container.scrollTop = 0;
+      updateTopStats();
+      BGM.updateUI();
+    }
+
+    function bootstrapGame() {
+      BGM.init();
+      renderApp();
+    }
+
+    if (document.readyState === 'complete') {
+      bootstrapGame();
+    } else {
+      window.addEventListener('load', bootstrapGame);
+    }
+  </script>
+</body>
+</html>
